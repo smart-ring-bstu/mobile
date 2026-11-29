@@ -91,23 +91,41 @@ flutter test
 
 ## Структура проекта
 
-Основной исходный код приложения находится в каталоге:
+## Структура проекта
+
+Исходный код приложения организован по функциональным модулям.
 
 ```text
 lib/
-```
+├── app/
+│   ├── app.dart
+│   └── theme.dart
+│
+├── core/
+│   ├── models/
+│   │   └── family_member.dart
+│   └── widgets/
+│       ├── info_card.dart
+│       └── placeholder_page.dart
+│
+├── features/
+│   ├── home/
+│   │   ├── widgets/
+│   │   │   └── member_selector.dart
+│   │   └── home_screen.dart
+│   │
+│   ├── history/
+│   │   └── history_screen.dart
+│   │
+│   ├── ring/
+│   │   └── ring_screen.dart
+│   │
+│   └── profile/
+│       └── profile_screen.dart
+│
+└── main.dart
 
-Точка входа приложения:
-
-```text
-lib/main.dart
-```
-
-Каталог тестов:
-
-```text
 test/
-```
 
 ## Репозиторий
 
