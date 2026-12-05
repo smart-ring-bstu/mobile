@@ -4,7 +4,7 @@ import '../../core/widgets/info_card.dart';
 
 class RingScreen extends StatelessWidget {
   final bool isConnected;
-  final VoidCallback onToggleConnection;
+  final VoidCallback? onToggleConnection;
   final VoidCallback onUpdateMeasurements;
 
   const RingScreen({

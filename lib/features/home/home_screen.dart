@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../core/data/mock_family.dart';
 import '../../core/models/family_member.dart';
+import '../../core/models/heart_rate_measurement.dart';
+import '../../core/models/ring_device.dart';
 import '../../core/widgets/info_card.dart';
 import '../history/history_screen.dart';
 import '../profile/profile_screen.dart';
@@ -17,36 +20,12 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _selectedTab = 0;
 
-  bool _isConnected = true;
-  bool _isSynced = true;
-  bool _isSyncing = false;
-
-  String _selectedMemberId = '1';
-  DateTime _lastUpdated = DateTime.now();
-
-  final List<FamilyMember> _familyMembers = [
-    FamilyMember(
-      id: '1',
-      name: 'Александр',
-      relation: 'Владелец аккаунта',
-      heartRate: 72,
-      battery: 85,
-    ),
-    FamilyMember(
-      id: '2',
-      name: 'Мария',
-      relation: 'Член семьи',
-      heartRate: 78,
-      battery: 64,
-    ),
-    FamilyMember(
-      id: '3',
-      name: 'Дмитрий',
-      relation: 'Член семьи',
-      heartRate: 68,
-      battery: 92,
-    ),
-  ];
+  final _mockFamily = MockFamily(DateTime.now());
+  final Map<String, DateTime> _lastUpdatedByMember = {};
+  late final _familyMembers = _mockFamily.account.members.toList();
+  late final _measurements = _mockFamily.measurements.toList();
+  late String _selectedMemberId = _mockFamily.account.ownerId;
+  String? _syncingMemberId;
 
   FamilyMember get _selectedMember {
     return _familyMembers.firstWhere(
@@ -54,9 +33,11 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  String get _formattedLastUpdated {
-    final hour = _lastUpdated.hour.toString().padLeft(2, '0');
-    final minute = _lastUpdated.minute.toString().padLeft(2, '0');
+  String _formattedLastUpdated(DateTime? time) {
+    if (time == null) return '—';
+
+    final hour = time.hour.toString().padLeft(2, '0');
+    final minute = time.minute.toString().padLeft(2, '0');
 
     return '$hour:$minute';
   }
@@ -76,38 +57,60 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   void _toggleConnection() {
+    final member = _selectedMember;
+    final ring = member.ring;
+    if (ring == null) return;
+
+    final isConnected = !ring.isConnected;
     setState(() {
-      _isConnected = !_isConnected;
-      _lastUpdated = DateTime.now();
+      _replaceRing(member.id, ring.copyWith(isConnected: isConnected));
+      _lastUpdatedByMember[member.id] = DateTime.now();
     });
 
     _showMessage(
-      _isConnected
+      isConnected
           ? 'Кольцо подключено'
           : 'Кольцо отключено',
     );
   }
 
   void _updateMeasurements() {
+    final member = _selectedMember;
+    final now = DateTime.now();
+    final ring = member.ring;
+    if (ring == null) return;
+
     setState(() {
-      _selectedMember.heartRate =
-          65 + DateTime.now().second % 35;
-
-      _selectedMember.battery =
-          (_selectedMember.battery - 1).clamp(1, 100).toInt();
-
-      _lastUpdated = DateTime.now();
+      _measurements.add(
+        HeartRateMeasurement(
+          memberId: member.id,
+          bpm: 65 + now.second % 35,
+          measuredAt: now,
+        ),
+      );
+      _replaceRing(
+        member.id,
+        ring.copyWith(
+          batteryLevel: (ring.batteryLevel - 1).clamp(1, 100).toInt(),
+        ),
+      );
+      _lastUpdatedByMember[member.id] = now;
     });
 
     _showMessage('Показатели обновлены');
   }
 
+  void _replaceRing(String memberId, RingDevice ring) {
+    final index = _familyMembers.indexWhere((member) => member.id == memberId);
+    _familyMembers[index] = _familyMembers[index].copyWith(ring: ring);
+  }
+
   Future<void> _synchronize() async {
-    if (_isSyncing) return;
+    final member = _selectedMember;
+    if (_syncingMemberId != null || member.ring == null) return;
 
     setState(() {
-      _isSyncing = true;
-      _isSynced = false;
+      _syncingMemberId = member.id;
     });
 
     await Future.delayed(const Duration(seconds: 2));
@@ -115,12 +118,21 @@ class _MainScreenState extends State<MainScreen> {
     if (!mounted) return;
 
     setState(() {
-      _isSyncing = false;
-      _isSynced = true;
-      _lastUpdated = DateTime.now();
+      _syncingMemberId = null;
+      final currentMember = _familyMembers.firstWhere(
+        (candidate) => candidate.id == member.id,
+      );
+      final ring = currentMember.ring;
+      final now = DateTime.now();
+      if (ring != null) {
+        _replaceRing(member.id, ring.copyWith(lastSyncAt: now));
+        _lastUpdatedByMember[member.id] = now;
+      }
     });
 
-    _showMessage('Синхронизация завершена');
+    if (_selectedMemberId == member.id) {
+      _showMessage('Синхронизация завершена');
+    }
   }
 
   void _showMessage(String message) {
@@ -135,21 +147,25 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final member = _selectedMember;
+    final ring = member.ring;
+    final measurement = latestMeasurementFor(_measurements, member.id);
+
     return Scaffold(
       body: SafeArea(
         child: IndexedStack(
           index: _selectedTab,
           children: [
-            _buildHomePage(),
+            _buildHomePage(member, measurement),
             const HistoryScreen(),
             RingScreen(
-              isConnected: _isConnected,
-              onToggleConnection: _toggleConnection,
+              isConnected: ring?.isConnected ?? false,
+              onToggleConnection: ring == null ? null : _toggleConnection,
               onUpdateMeasurements: _updateMeasurements,
             ),
             ProfileScreen(
-              member: _selectedMember,
-              isConnected: _isConnected,
+              member: member,
+              pulse: measurement?.bpm,
               onShowSettings: () {
                 _showMessage('Настройки будут добавлены позднее');
               },
@@ -185,8 +201,13 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  Widget _buildHomePage() {
-    final member = _selectedMember;
+  Widget _buildHomePage(
+    FamilyMember member,
+    HeartRateMeasurement? measurement,
+  ) {
+    final lastUpdated = _lastUpdatedByMember[member.id] ??
+        member.ring?.lastSyncAt ??
+        measurement?.measuredAt;
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -237,7 +258,7 @@ class _MainScreenState extends State<MainScreen> {
 
         const SizedBox(height: 20),
 
-        _buildHeartRateCard(member),
+        _buildHeartRateCard(measurement?.bpm),
 
         const SizedBox(height: 16),
 
@@ -248,14 +269,14 @@ class _MainScreenState extends State<MainScreen> {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: _buildConnectionCard(),
+              child: _buildConnectionCard(member.ring),
             ),
           ],
         ),
 
         const SizedBox(height: 16),
 
-        _buildSyncCard(),
+        _buildSyncCard(member),
 
         const SizedBox(height: 24),
 
@@ -312,7 +333,7 @@ class _MainScreenState extends State<MainScreen> {
 
         Center(
           child: Text(
-            'Последнее обновление: $_formattedLastUpdated',
+            'Последнее обновление: ${_formattedLastUpdated(lastUpdated)}',
             style: TextStyle(
               color: Colors.grey.shade600,
               fontSize: 12,
@@ -323,7 +344,7 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  Widget _buildHeartRateCard(FamilyMember member) {
+  Widget _buildHeartRateCard(int? pulse) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(22),
@@ -382,7 +403,7 @@ class _MainScreenState extends State<MainScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '${member.heartRate}',
+                pulse?.toString() ?? '—',
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 58,
@@ -416,39 +437,46 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   Widget _buildBatteryCard(FamilyMember member) {
+    final battery = member.ring?.batteryLevel;
     return InfoCard(
       icon: Icons.battery_charging_full,
       title: 'Заряд кольца',
-      value: '${member.battery}%',
+      value: battery == null ? '—' : '$battery%',
       subtitle: 'Уровень заряда',
       iconColor: Colors.green,
     );
   }
 
-  Widget _buildConnectionCard() {
+  Widget _buildConnectionCard(RingDevice? ring) {
+    final isConnected = ring?.isConnected ?? false;
+    final status = ring == null
+        ? 'Нет кольца'
+        : (isConnected ? 'Подключено' : 'Отключено');
     return InfoCard(
-      icon: _isConnected
+      icon: isConnected
           ? Icons.bluetooth_connected
           : Icons.bluetooth_disabled,
       title: 'Подключение',
-      value: _isConnected ? 'Подключено' : 'Отключено',
+      value: status,
       subtitle: 'Bluetooth',
-      iconColor: _isConnected ? Colors.green : Colors.red,
+      iconColor: isConnected ? Colors.green : Colors.red,
     );
   }
 
-  Widget _buildSyncCard() {
-    final Color statusColor = _isSyncing
+  Widget _buildSyncCard(FamilyMember member) {
+    final isSyncing = _syncingMemberId == member.id;
+    final hasRing = member.ring != null;
+    final Color statusColor = isSyncing
         ? Colors.orange
-        : _isSynced
+        : hasRing
             ? Colors.green
             : Colors.red;
 
-    final String statusText = _isSyncing
+    final String statusText = isSyncing
         ? 'Выполняется синхронизация'
-        : _isSynced
+        : hasRing
             ? 'Данные синхронизированы'
-            : 'Ожидает синхронизации';
+            : 'Нет кольца';
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -486,7 +514,7 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
           IconButton(
-            onPressed: _isSyncing ? null : _synchronize,
+            onPressed: !hasRing || _syncingMemberId != null ? null : _synchronize,
             icon: const Icon(Icons.refresh),
             tooltip: 'Синхронизировать',
           ),
