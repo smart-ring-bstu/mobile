@@ -6,6 +6,7 @@ import '../../core/models/heart_rate_measurement.dart';
 import '../../core/models/ring_device.dart';
 import '../../core/widgets/info_card.dart';
 import '../family/family_controller.dart';
+import '../family/family_screen.dart';
 import '../history/history_screen.dart';
 import '../profile/profile_screen.dart';
 import '../ring/ring_screen.dart';
@@ -55,6 +56,14 @@ class _MainScreenState extends State<MainScreen> {
   void _selectMember(String? memberId) {
     if (memberId == null) return;
     _family.selectMember(memberId);
+  }
+
+  void _openFamily() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => FamilyScreen(family: _family),
+      ),
+    );
   }
 
   void _toggleConnection() {
@@ -215,7 +224,16 @@ class _MainScreenState extends State<MainScreen> {
           onChanged: _selectMember,
         ),
 
-        const SizedBox(height: 20),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: _openFamily,
+            icon: const Icon(Icons.groups),
+            label: const Text('Вся семья'),
+          ),
+        ),
+
+        const SizedBox(height: 8),
 
         _buildHeartRateCard(measurement?.bpm),
 
