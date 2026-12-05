@@ -5,6 +5,7 @@ import '../../core/models/family_member.dart';
 import '../../core/models/heart_rate_measurement.dart';
 import '../../core/models/ring_device.dart';
 import '../../core/widgets/info_card.dart';
+import '../family/family_controller.dart';
 import '../history/history_screen.dart';
 import '../profile/profile_screen.dart';
 import '../ring/ring_screen.dart';
@@ -20,17 +21,20 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _selectedTab = 0;
 
-  final _mockFamily = MockFamily(DateTime.now());
-  final Map<String, DateTime> _lastUpdatedByMember = {};
-  late final _familyMembers = _mockFamily.account.members.toList();
-  late final _measurements = _mockFamily.measurements.toList();
-  late String _selectedMemberId = _mockFamily.account.ownerId;
-  String? _syncingMemberId;
+  late final FamilyController _family = _createFamily();
 
-  FamilyMember get _selectedMember {
-    return _familyMembers.firstWhere(
-      (member) => member.id == _selectedMemberId,
+  static FamilyController _createFamily() {
+    final mock = MockFamily(DateTime.now());
+    return FamilyController(
+      account: mock.account,
+      measurements: mock.measurements,
     );
+  }
+
+  @override
+  void dispose() {
+    _family.dispose();
+    super.dispose();
   }
 
   String _formattedLastUpdated(DateTime? time) {
@@ -50,22 +54,12 @@ class _MainScreenState extends State<MainScreen> {
 
   void _selectMember(String? memberId) {
     if (memberId == null) return;
-
-    setState(() {
-      _selectedMemberId = memberId;
-    });
+    _family.selectMember(memberId);
   }
 
   void _toggleConnection() {
-    final member = _selectedMember;
-    final ring = member.ring;
-    if (ring == null) return;
-
-    final isConnected = !ring.isConnected;
-    setState(() {
-      _replaceRing(member.id, ring.copyWith(isConnected: isConnected));
-      _lastUpdatedByMember[member.id] = DateTime.now();
-    });
+    final isConnected = _family.toggleConnection(_family.selectedMemberId);
+    if (isConnected == null) return;
 
     _showMessage(
       isConnected
@@ -75,62 +69,18 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   void _updateMeasurements() {
-    final member = _selectedMember;
-    final now = DateTime.now();
-    final ring = member.ring;
-    if (ring == null) return;
-
-    setState(() {
-      _measurements.add(
-        HeartRateMeasurement(
-          memberId: member.id,
-          bpm: 65 + now.second % 35,
-          measuredAt: now,
-        ),
-      );
-      _replaceRing(
-        member.id,
-        ring.copyWith(
-          batteryLevel: (ring.batteryLevel - 1).clamp(1, 100).toInt(),
-        ),
-      );
-      _lastUpdatedByMember[member.id] = now;
-    });
-
-    _showMessage('Показатели обновлены');
-  }
-
-  void _replaceRing(String memberId, RingDevice ring) {
-    final index = _familyMembers.indexWhere((member) => member.id == memberId);
-    _familyMembers[index] = _familyMembers[index].copyWith(ring: ring);
+    final bpm = 65 + DateTime.now().second % 35;
+    if (_family.recordMeasurement(_family.selectedMemberId, bpm)) {
+      _showMessage('Показатели обновлены');
+    }
   }
 
   Future<void> _synchronize() async {
-    final member = _selectedMember;
-    if (_syncingMemberId != null || member.ring == null) return;
-
-    setState(() {
-      _syncingMemberId = member.id;
-    });
-
-    await Future.delayed(const Duration(seconds: 2));
+    final memberId = _family.selectedMemberId;
+    final finished = await _family.synchronize(memberId);
 
     if (!mounted) return;
-
-    setState(() {
-      _syncingMemberId = null;
-      final currentMember = _familyMembers.firstWhere(
-        (candidate) => candidate.id == member.id,
-      );
-      final ring = currentMember.ring;
-      final now = DateTime.now();
-      if (ring != null) {
-        _replaceRing(member.id, ring.copyWith(lastSyncAt: now));
-        _lastUpdatedByMember[member.id] = now;
-      }
-    });
-
-    if (_selectedMemberId == member.id) {
+    if (finished && _family.selectedMemberId == memberId) {
       _showMessage('Синхронизация завершена');
     }
   }
@@ -147,9 +97,17 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final member = _selectedMember;
+    // Rebuilds the screen every time the family controller changes.
+    return ListenableBuilder(
+      listenable: _family,
+      builder: (context, _) => _buildScaffold(),
+    );
+  }
+
+  Widget _buildScaffold() {
+    final member = _family.selectedMember;
     final ring = member.ring;
-    final measurement = latestMeasurementFor(_measurements, member.id);
+    final measurement = _family.latestMeasurementOf(member.id);
 
     return Scaffold(
       body: SafeArea(
@@ -157,7 +115,10 @@ class _MainScreenState extends State<MainScreen> {
           index: _selectedTab,
           children: [
             _buildHomePage(member, measurement),
-            const HistoryScreen(),
+            HistoryScreen(
+              member: member,
+              history: _family.historyFor(member.id),
+            ),
             RingScreen(
               isConnected: ring?.isConnected ?? false,
               onToggleConnection: ring == null ? null : _toggleConnection,
@@ -205,9 +166,7 @@ class _MainScreenState extends State<MainScreen> {
     FamilyMember member,
     HeartRateMeasurement? measurement,
   ) {
-    final lastUpdated = _lastUpdatedByMember[member.id] ??
-        member.ring?.lastSyncAt ??
-        measurement?.measuredAt;
+    final lastUpdated = _family.lastUpdatedOf(member.id);
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -251,8 +210,8 @@ class _MainScreenState extends State<MainScreen> {
 
         MemberSelector(
           member: member,
-          familyMembers: _familyMembers,
-          selectedMemberId: _selectedMemberId,
+          familyMembers: _family.members,
+          selectedMemberId: _family.selectedMemberId,
           onChanged: _selectMember,
         ),
 
@@ -464,7 +423,7 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   Widget _buildSyncCard(FamilyMember member) {
-    final isSyncing = _syncingMemberId == member.id;
+    final isSyncing = _family.isSyncing(member.id);
     final hasRing = member.ring != null;
     final Color statusColor = isSyncing
         ? Colors.orange
@@ -514,7 +473,7 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
           IconButton(
-            onPressed: !hasRing || _syncingMemberId != null ? null : _synchronize,
+            onPressed: !hasRing || isSyncing ? null : _synchronize,
             icon: const Icon(Icons.refresh),
             tooltip: 'Синхронизировать',
           ),
