@@ -4,18 +4,25 @@ import '../../core/models/family_member.dart';
 
 class ProfileScreen extends StatelessWidget {
   final FamilyMember member;
-  final bool isConnected;
+  final int? pulse;
   final VoidCallback onShowSettings;
 
   const ProfileScreen({
     super.key,
     required this.member,
-    required this.isConnected,
+    required this.pulse,
     required this.onShowSettings,
   });
 
   @override
   Widget build(BuildContext context) {
+    final ring = member.ring;
+    final battery = ring?.batteryLevel;
+    final pulse = this.pulse;
+    final connection = ring == null
+        ? 'Нет кольца'
+        : (ring.isConnected ? 'Подключено' : 'Отключено');
+
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -56,17 +63,17 @@ class ProfileScreen extends StatelessWidget {
         _buildProfileItem(
           Icons.favorite,
           'Текущий пульс',
-          '${member.heartRate} уд/мин',
+          pulse == null ? '—' : '$pulse уд/мин',
         ),
         _buildProfileItem(
           Icons.battery_charging_full,
           'Заряд кольца',
-          '${member.battery}%',
+          battery == null ? '—' : '$battery%',
         ),
         _buildProfileItem(
           Icons.bluetooth,
           'Состояние кольца',
-          isConnected ? 'Подключено' : 'Отключено',
+          connection,
         ),
         const SizedBox(height: 16),
         OutlinedButton.icon(
