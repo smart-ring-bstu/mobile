@@ -1,15 +1,19 @@
+import 'ring_device.dart';
+
 class FamilyMember {
   final String id;
   final String name;
   final String relation;
-  int heartRate;
-  int battery;
+  final RingDevice? ring;
 
-  FamilyMember({
+  const FamilyMember({
     required this.id,
     required this.name,
     required this.relation,
-    required this.heartRate,
-    required this.battery,
+    this.ring,
   });
+
+  FamilyMember copyWith({required RingDevice? ring}) {
+    return FamilyMember(id: id, name: name, relation: relation, ring: ring);
+  }
 }
