@@ -30,7 +30,7 @@ class RingScreen extends StatelessWidget {
         InfoCard(
           icon: Icons.watch,
           title: 'Устройство',
-          value: isConnected ? 'Smart Ring' : 'Не подключено',
+          value: isConnected ? 'AURING' : 'Не подключено',
           subtitle: 'Тестовый режим',
           iconColor: isConnected ? Colors.green : Colors.red,
         ),

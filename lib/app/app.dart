@@ -9,7 +9,7 @@ class SmartRingApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Smart Ring',
+      title: 'AURING',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       home: const MainScreen(),
