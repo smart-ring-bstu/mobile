@@ -1,7 +1,5 @@
 # AURING — Mobile Application
 
-<img src="assets/auring-logo.jpg" alt="Логотип AURING" width="104">
-
 Мобильное приложение проекта AURING. Разрабатывается на Flutter с использованием языка Dart.
 
 ## О проекте
