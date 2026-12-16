@@ -135,3 +135,5 @@ GitHub: https://github.com/smart-ring-bstu/mobile
 Основная ветка разработки: `develop`.
 
 Работа над новыми возможностями ведётся в отдельных feature-ветках с последующим созданием Pull Request в `develop`.
+
+Design reference: AURING prototype by Timur Trushkov

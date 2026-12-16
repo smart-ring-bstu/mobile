@@ -121,3 +121,8 @@ app.*.symbols
 # IDE
 .idea/
 *.iml
+
+# Pin application dependencies and regenerate localizations locally.
+!/pubspec.lock
+/lib/l10n/generated/
+/lib/l10n/*.g.dart
