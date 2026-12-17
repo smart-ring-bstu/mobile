@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'theme.dart';
-import '../features/home/home_screen.dart';
+import '../features/auth/login_screen.dart';
 
 class SmartRingApp extends StatelessWidget {
   const SmartRingApp({super.key});
@@ -12,7 +12,7 @@ class SmartRingApp extends StatelessWidget {
       title: 'Smart Ring',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const MainScreen(),
+      home: const LoginScreen(),
     );
   }
 }

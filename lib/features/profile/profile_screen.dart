@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/models/family_member.dart';
+import '../auth/login_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final FamilyMember member;
@@ -13,6 +14,39 @@ class ProfileScreen extends StatelessWidget {
     required this.pulse,
     required this.onShowSettings,
   });
+
+  Future<void> _confirmAndLogout(BuildContext context) async {
+    final shouldLogout = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Выход из аккаунта'),
+        content: const Text('Вы точно хотите выйти?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Нет'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFD32F2F),
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Да'),
+          ),
+        ],
+      ),
+    );
+
+    if (shouldLogout == true && context.mounted) {
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute<void>(
+          builder: (_) => const LoginScreen(),
+        ),
+        (route) => false,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +114,16 @@ class ProfileScreen extends StatelessWidget {
           onPressed: onShowSettings,
           icon: const Icon(Icons.settings),
           label: const Text('Настройки'),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: () => _confirmAndLogout(context),
+          icon: const Icon(Icons.logout),
+          label: const Text('Выйти из аккаунта'),
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFFD32F2F),
+            foregroundColor: Colors.white,
+          ),
         ),
       ],
     );

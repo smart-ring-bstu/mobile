@@ -4,10 +4,10 @@ import 'package:smart_ring/core/models/family_account.dart';
 import 'package:smart_ring/core/models/family_member.dart';
 import 'package:smart_ring/features/family/family_controller.dart';
 import 'package:smart_ring/features/family/family_screen.dart';
-import 'package:smart_ring/main.dart';
+import 'package:smart_ring/features/home/home_screen.dart';
 
 Future<void> openFamily(WidgetTester tester) async {
-  await tester.pumpWidget(const SmartRingApp());
+  await tester.pumpWidget(const MaterialApp(home: MainScreen()));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Вся семья'));
   await tester.pumpAndSettle();
