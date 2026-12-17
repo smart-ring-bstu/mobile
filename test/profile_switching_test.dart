@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smart_ring/main.dart';
+import 'package:smart_ring/features/home/home_screen.dart';
 
 void main() {
   testWidgets('choosing a member refreshes the home and history screens', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const SmartRingApp());
+    await tester.pumpWidget(const MaterialApp(home: MainScreen()));
     await tester.pumpAndSettle();
 
     expect(find.text('72'), findsOneWidget);
