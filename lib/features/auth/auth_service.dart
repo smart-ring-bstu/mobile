@@ -1,3 +1,5 @@
+import '../../l10n/generated/app_strings.dart';
+
 class AuthException implements Exception {
   final String message;
 
@@ -8,29 +10,25 @@ class AuthException implements Exception {
 }
 
 class AuthService {
+  AuthService(this.s);
+  final AppStrings s;
+
   /// Временная имитация входа до подключения backend.
   /// Сценарии для демонстрации:
   /// - error@...       -> "Извините, сервис сейчас недоступен"
   /// - notUnique@...   -> "Такая почта уже существует"
   /// - Любой другой корректный email и валидный пароль -> успешный вход
-  Future<void> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> login({required String email, required String password}) async {
     await Future<void>.delayed(const Duration(seconds: 2));
 
     final normalized = email.trim().toLowerCase();
 
     if (normalized.startsWith('error@')) {
-      throw const AuthException(
-        'Извините, сервис сейчас недоступен. Попробуйте позже.',
-      );
+      throw AuthException(s.authUnavailable);
     }
 
     if (normalized.startsWith('notunique@')) {
-      throw const AuthException(
-        'Такая почта уже существует в системе.',
-      );
+      throw AuthException(s.authDuplicate);
     }
   }
 
@@ -44,58 +42,54 @@ class AuthService {
     final normalized = email.trim().toLowerCase();
 
     if (normalized.startsWith('error@')) {
-      throw const AuthException(
-        'Извините, сервис сейчас недоступен. Попробуйте позже.',
-      );
+      throw AuthException(s.authUnavailable);
     }
 
     if (normalized.startsWith('notunique@')) {
-      throw const AuthException(
-        'Такая почта уже существует.',
-      );
+      throw AuthException(s.authDuplicate);
     }
   }
 }
 
 class AuthValidators {
   /// Проверка email (как в стандартных формах Google)
-  static String? validateEmail(String? value) {
+  static String? validateEmail(String? value, AppStrings s) {
     final trimmed = value?.trim() ?? '';
     if (trimmed.isEmpty) {
-      return 'Введите адрес электронной почты';
+      return s.authEmailRequired;
     }
     if (trimmed.contains(' ')) {
-      return 'Email не должен содержать пробелы';
+      return s.authEmailSpace;
     }
     final emailRegex = RegExp(
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
     );
     if (!emailRegex.hasMatch(trimmed)) {
-      return 'Введите корректный email (например, name@gmail.com)';
+      return s.onboardingInvalidEmail;
     }
     return null;
   }
 
   /// Проверка пароля в стиле Google:
   /// минимум 8 символов, хотя бы 1 заглавная, 1 строчная, 1 цифра и 1 спецсимвол
-  static String? validatePassword(String? value) {
+  static String? validatePassword(String? value, AppStrings s) {
     if (value == null || value.isEmpty) {
-      return 'Введите пароль';
+      return s.authPasswordRequired;
     }
     if (value.length < 8) {
-      return 'Минимум 8 символов';
+      return s.authLength;
     }
     if (!RegExp(r'[A-Z]').hasMatch(value)) {
-      return 'Добавьте хотя бы одну заглавную букву (A-Z)';
+      return s.authUpper;
     }
     if (!RegExp(r'[a-z]').hasMatch(value)) {
-      return 'Добавьте хотя бы одну строчную букву (a-z)';
+      return s.authLower;
     }
     if (!RegExp(r'[0-9]').hasMatch(value)) {
-      return 'Добавьте хотя бы одну цифру (0-9)';
+      return s.authDigit;
     }
     if (!RegExp(r'[!@#$%^&*(),.?":{}|<>_\-+=/\\\[\]]').hasMatch(value)) {
-      return 'Добавьте хотя бы один спецсимвол (!@#\$%^&*)';
+      return s.authSymbol;
     }
     return null;
   }

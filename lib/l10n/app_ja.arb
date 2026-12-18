@@ -1,0 +1,327 @@
+{
+  "@@locale": "ja",
+  "appTitle": "AURING",
+  "demo": "Demo mode · test data",
+  "home": "ホーム",
+  "family": "家族",
+  "allFamily": "All members",
+  "history": "測定",
+  "insights": "AI分析",
+  "profile": "プロフィール",
+  "ring": "リング",
+  "settings": "設定",
+  "darkMode": "Dark mode",
+  "language": "アプリの言語",
+  "today": "24 h",
+  "week": "7 days",
+  "month": "30 days",
+  "empty": "No readings yet",
+  "mean": "平均心拍数",
+  "pulse": "現在の心拍数",
+  "range": "Range",
+  "count": "Readings",
+  "recent": "最新の測定値",
+  "unit": "拍/分",
+  "summary": "Heart rate over this period ranged within",
+  "single": "More readings needed for a trend",
+  "current": "Current",
+  "select": "Set as current",
+  "add": "メンバーを追加",
+  "name": "名前",
+  "role": "Role",
+  "save": "保存",
+  "invalid": "Enter a name of 2 to 40 characters",
+  "limit": "A family can have up to 12 members",
+  "owner": "アカウント所有者",
+  "mother": "母",
+  "father": "父",
+  "son": "息子",
+  "daughter": "娘",
+  "other": "家族",
+  "stats": "Member statistics",
+  "connected": "接続中",
+  "disconnected": "未接続",
+  "noRing": "No ring",
+  "ready": "Sensor ready",
+  "sensorError": "Sensor error",
+  "unknown": "Unknown",
+  "low": "Low battery",
+  "battery": "リングのバッテリー",
+  "syncTime": "Last sync",
+  "sync": "同期",
+  "syncing": "データを同期しています",
+  "connect": "リングを接続",
+  "disconnect": "リングの接続を解除",
+  "generate": "Generate reading",
+  "lost": "Simulate connection loss",
+  "restore": "Restore connection",
+  "charge": "Recharge",
+  "offline": "Connect the ring to measure and sync",
+  "testMode": "テストモード",
+  "updated": "Updated",
+  "logout": "ログアウト",
+  "commonCancel": "Cancel",
+  "commonBack": "Back",
+  "commonRetry": "再接続",
+  "commonDemoInfo": "Readings are simulated and stored on this device.",
+  "navDiscover": "見つける",
+  "homeGreeting": "Hello, {name}!",
+  "homeToday": "今日のまとめ",
+  "homeHeartRateValue": "{bpm} bpm",
+  "homeLastUpdated": "Updated · {time}",
+  "homeBattery": "Battery · {percent}%",
+  "homeSummary": "Daily summary",
+  "homeSummaryText": "Heart rate ranged from {low} to {high} bpm.",
+  "homeReport": "Report",
+  "measurementsChartHint": "Tap or drag to select a reading",
+  "insightsSummary": "Period summary",
+  "insightsRange": "{low}–{high}",
+  "insightsSyncDone": "Synced",
+  "familyBody": "Tap a name to select a profile. Tap the arrow for details.",
+  "ringDevice": "Virtual ring",
+  "ringSyncedAt": "Last sync · {time}",
+  "settingsAppearance": "外観",
+  "settingsLight": "ライト",
+  "settingsDark": "ダーク",
+  "settingsHelp": "ヘルプとサポート",
+  "settingsPrivacy": "プライバシー",
+  "settingsPrivacyText": "Profiles and readings are stored on this device and shared across demo sessions.",
+  "settingsVersion": "Version",
+  "languageSaveError": "Could not save the language",
+  "onboardingPin": "PIN",
+  "onboardingInvalidEmail": "Enter a valid email address",
+  "articleSetup": "Setting up the ring",
+  "articleSetupBody": "Open Ring from Home. Connect the virtual ring and tap Sync. To add a reading, tap Generate reading.",
+  "articleCare": "Battery and connection",
+  "articleCareBody": "The virtual ring disconnects at zero charge. Recharge it and tap Connect to resume readings.",
+  "errorStorage": "Storage unavailable. Using temporary demo data.",
+  "errorSync": "Sync failed ({code})",
+  "errorAddMemberEmpty": "Enter a name",
+  "semanticsChart": "Heart rate chart",
+  "semanticsIncrease": "Next reading",
+  "semanticsDecrease": "Previous reading",
+  "semanticsCurrentProfile": "Current profile",
+  "logoutTitle": "Sign out",
+  "logoutPrompt": "Are you sure you want to sign out?",
+  "yes": "Yes",
+  "no": "No",
+  "authUnavailable": "Service unavailable. Try again later.",
+  "authDuplicate": "Email already registered",
+  "authEmailRequired": "Enter your email",
+  "authEmailSpace": "Email cannot contain spaces",
+  "authPasswordRequired": "Enter your password",
+  "authLength": "At least 8 characters",
+  "authUpper": "Add an uppercase letter (A–Z)",
+  "authLower": "Add a lowercase letter (a–z)",
+  "authDigit": "Add a digit",
+  "authSymbol": "Add a special character",
+  "authFailed": "Could not sign in. Try again.",
+  "authTitle": "Sign in to your account",
+  "authPassword": "Password",
+  "authHint": "8+ characters, A–Z, a–z, 0–9 and a symbol",
+  "authRegister": "Register",
+  "authSuccess": "Registration complete",
+  "authRegisterError": "Could not register. Try again later.",
+  "authCreate": "Create account",
+  "authRepeat": "Repeat password",
+  "authConfirm": "Confirm your password",
+  "authMismatch": "Passwords do not match",
+  "authSubmit": "Create account",
+  "languageSystem": "端末の言語を使用",
+  "languageNativeName": "日本語",
+  "onboardingMotto": "必要なものだけを、ひとつのリングに。",
+  "onboardingStart": "はじめる",
+  "onboardingSignIn": "ログイン",
+  "onboardingJoin": "プロフィール作成",
+  "onboardingEmail": "メールアドレス",
+  "onboardingDemoPin": "デモ用PIN：0000",
+  "onboardingOpenDemo": "デモを見る",
+  "onboardingRequired": "入力を確認してください",
+  "discoverBlog": "ブログ",
+  "articleGuide": "AURINGを知る",
+  "articleGuideBody": "測定画面でグラフの点をタップしてください。",
+  "articleFamily": "家族ダッシュボード",
+  "articleFamilyBody": "家族を選ぶとその人の測定例を表示します。",
+  "familyRoleOwner": "アカウント所有者",
+  "familyRoleMother": "母",
+  "familyRoleFather": "父",
+  "familyRoleHusband": "夫",
+  "familyRoleWife": "妻",
+  "familyRoleSon": "息子",
+  "familyRoleDaughter": "娘",
+  "familyRoleGrandmother": "祖母",
+  "familyRoleGrandfather": "祖父",
+  "familyRoleBrother": "兄・弟",
+  "familyRoleSister": "姉・妹",
+  "familyRoleOther": "家族",
+  "languageNameEn": "English",
+  "languageNameRu": "Русский",
+  "languageNameAr": "العربية",
+  "languageNameDe": "Deutsch",
+  "languageNameEs": "Español",
+  "languageNameFr": "Français",
+  "languageNameIt": "Italiano",
+  "languageNameJa": "日本語",
+  "languageNameKo": "한국어",
+  "languageNamePt": "Português",
+  "languageNameZh": "简体中文",
+  "commonSave": "保存",
+  "commonDemoMode": "Demo mode · test data",
+  "navHome": "ホーム",
+  "navMeasurements": "測定",
+  "navInsights": "AI分析",
+  "navFamily": "家族",
+  "settingsButton": "設定",
+  "homeHeartRate": "現在の心拍数",
+  "homeConnected": "接続中",
+  "homeDisconnected": "未接続",
+  "homeAverage": "平均心拍数",
+  "homeOpenFamily": "All members",
+  "measurementsTitle": "測定",
+  "periodDay": "24 h",
+  "periodWeek": "7 days",
+  "periodMonth": "30 days",
+  "measurementsAverage": "平均心拍数",
+  "measurementsLatest": "最新の測定値",
+  "measurementsEmpty": "No readings yet",
+  "insightsTitle": "AI分析",
+  "insightsAverage": "平均心拍数",
+  "insightsCount": "Readings",
+  "insightsDeviceTestMode": "テストモード",
+  "insightsOpenMeasurements": "測定",
+  "familyTitle": "家族",
+  "familyCurrent": "Current",
+  "familySelect": "Set as current",
+  "familyAdd": "メンバーを追加",
+  "memberStatsTitle": "Member statistics",
+  "memberMeasurements": "測定",
+  "memberMakeCurrent": "Set as current",
+  "memberNoReadings": "No readings yet",
+  "memberPulse": "現在の心拍数",
+  "memberBattery": "リングのバッテリー",
+  "memberRingState": "リング",
+  "ringTitle": "リング",
+  "ringNotConnected": "未接続",
+  "ringTestMode": "テストモード",
+  "ringConnect": "リングを接続",
+  "ringDisconnect": "リングの接続を解除",
+  "ringSync": "同期",
+  "ringSyncInProgress": "データを同期しています",
+  "ringGenerate": "Generate reading",
+  "ringSimulateLoss": "Simulate connection loss",
+  "ringRestore": "Restore connection",
+  "ringCharge": "Recharge",
+  "ringSensorReady": "Sensor ready",
+  "ringSensorError": "Sensor error",
+  "profileTitle": "プロフィール",
+  "profilePulse": "現在の心拍数",
+  "profileBattery": "リングのバッテリー",
+  "profileRingState": "リング",
+  "profileMeasurements": "測定",
+  "profileSettings": "設定",
+  "settingsTitle": "設定",
+  "settingsProfile": "プロフィール",
+  "settingsRing": "リング",
+  "settingsLanguage": "アプリの言語",
+  "settingsSignOut": "ログアウト",
+  "languageTitle": "アプリの言語",
+  "onboardingName": "名前",
+  "discoverTitle": "見つける",
+  "errorLanguageSave": "Could not save the language",
+  "errorRingDisconnected": "Connect the ring to measure and sync",
+  "homeMeasurementsCount": "{count, plural, one{{count} reading} other{{count} readings}}",
+  "measurementsCount": "{count, plural, one{{count} reading} other{{count} readings}}",
+  "familyMembersCount": "{count, plural, one{{count} member} other{{count} members}}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeHeartRateValue": {
+    "placeholders": {
+      "bpm": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeSummaryText": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@insightsRange": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@ringSyncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@errorSync": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeMeasurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@measurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@familyMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  }
+}

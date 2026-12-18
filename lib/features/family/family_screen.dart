@@ -1,80 +1,88 @@
 import 'package:flutter/material.dart';
 
-import '../../core/models/family_member.dart';
-import 'family_controller.dart';
+import '../../l10n/generated/app_strings.dart';
+import '../family/family_controller.dart';
+import '../../app/theme.dart';
 import 'member_stats_screen.dart';
+import 'add_member_screen.dart';
 import 'ring_status_text.dart';
 
-/// The family section: every member of the shared account with a short
-/// status of their ring. Members are shown in the account's own order and are
-/// never sorted or compared by their health values.
 class FamilyScreen extends StatelessWidget {
-  final FamilyController family;
-
   const FamilyScreen({super.key, required this.family});
-
+  final FamilyController family;
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Семья')),
-      body: ListenableBuilder(
-        listenable: family,
-        builder: (context, _) {
-          final members = family.members;
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(),
+    body: FamilyView(family: family),
+  );
+}
 
-          return ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              Text(
-                'Участников: ${members.length}',
-                style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
-              ),
-              const SizedBox(height: 12),
-              for (final member in members) _buildMemberCard(context, member),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildMemberCard(BuildContext context, FamilyMember member) {
-    final isSelected = member.id == family.selectedMemberId;
-
-    return Card(
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        leading: CircleAvatar(
-          backgroundColor: const Color(0xFFE5E9FF),
-          child: Icon(
-            Icons.person,
-            color: Theme.of(context).colorScheme.primary,
+class FamilyView extends StatelessWidget {
+  const FamilyView({super.key, required this.family});
+  final FamilyController family;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: family,
+    builder: (context, _) {
+      final s = AppStrings.of(context);
+      final avatars = AppColors.of(context).avatars;
+      return ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          Text(
+            s.family,
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
-        ),
-        title: Text(
-          member.name,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        subtitle: Text('${member.relation}\n${ringStatusText(member.ring)}'),
-        isThreeLine: true,
-        trailing: isSelected
-            ? const Chip(label: Text('Текущий'))
-            : TextButton(
-                onPressed: () {
-                  family.selectMember(member.id);
-                  Navigator.of(context).pop();
-                },
-                child: const Text('Выбрать'),
+          Text(s.familyBody),
+          Text(s.familyMembersCount(family.members.length)),
+          Text(s.demo),
+          const SizedBox(height: 17),
+          for (final (i, m) in family.members.indexed)
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: avatars[i % 3],
+                  foregroundColor: ink,
+                  child: Text(m.name.characters.first),
+                ),
+                title: Semantics(
+                  label: m.id == family.selectedMemberId
+                      ? s.semanticsCurrentProfile
+                      : null,
+                  child: Text(m.name),
+                ),
+                subtitle: Text(
+                  '${roleText(s, m.relation)} · ${ringStatusText(s, m.ring)}${m.id == family.selectedMemberId ? ' · ${s.current}' : ''}',
+                ),
+                selected: m.id == family.selectedMemberId,
+                onTap: () => family.selectMember(m.id),
+                trailing: IconButton(
+                  tooltip: '${s.stats} · ${m.name}',
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          MemberStatsScreen(family: family, memberId: m.id),
+                    ),
+                  ),
+                ),
               ),
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) =>
-                  MemberStatsScreen(family: family, memberId: member.id),
             ),
-          );
-        },
-      ),
-    );
-  }
+          FilledButton.icon(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => AddMemberScreen(family: family),
+              ),
+            ),
+            icon: const Icon(Icons.person_add_alt_1),
+            label: Text(s.add),
+          ),
+        ],
+      );
+    },
+  );
 }

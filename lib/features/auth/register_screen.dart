@@ -1,6 +1,8 @@
+import '../../l10n/generated/app_strings.dart';
+import '../../app/session.dart';
+
 import 'package:flutter/material.dart';
 
-import '../home/home_screen.dart';
 import 'auth_service.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -15,7 +17,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
-  final _authService = AuthService();
 
   bool _isLoading = false;
   bool _obscurePassword = true;
@@ -31,6 +32,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _submit() async {
+    final s = AppStrings.of(context);
+    final service = AuthService(s);
     FocusScope.of(context).unfocus();
 
     setState(() {
@@ -46,25 +49,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
     });
 
     try {
-      await _authService.register(
+      await service.register(
         email: _emailController.text,
         password: _passwordController.text,
       );
 
       if (!mounted) return;
+      await SessionScope.of(context)
+          ?.update(signedIn: true, email: _emailController.text.trim());
+      if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Регистрация прошла успешно!'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(s.authSuccess)));
 
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(
-          builder: (_) => const MainScreen(),
-        ),
-        (route) => false,
-      );
+      Navigator.popUntil(context, (route) => route.isFirst);
     } on AuthException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -73,7 +71,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'Не удалось завершить регистрацию. Попробуйте позже.';
+        _errorMessage = s.authRegisterError;
       });
     } finally {
       if (mounted) {
@@ -86,11 +84,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Регистрация'),
+        title: Text(s.authRegister),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
@@ -103,8 +102,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(18),
+                  color: colorScheme.surface,
+                  borderRadius: BorderRadius.circular(19),
                 ),
                 child: Form(
                   key: _formKey,
@@ -112,8 +111,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text(
-                        'Создать аккаунт',
+                      Text(
+                        s.authCreate,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 22,
@@ -122,11 +121,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Используйте надёжный пароль от 8 символов',
+                        s.authHint,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
-                          color: Colors.grey.shade600,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -136,14 +135,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
-                          labelText: 'Email',
+                          labelText: s.onboardingEmail,
                           hintText: 'name@gmail.com',
                           prefixIcon: const Icon(Icons.email_outlined),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
                         ),
-                        validator: AuthValidators.validateEmail,
+                        validator: (value) =>
+                            AuthValidators.validateEmail(value, s),
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
@@ -152,8 +149,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         obscureText: _obscurePassword,
                         textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
-                          labelText: 'Пароль',
-                          helperText: 'A-Z, a-z, 0-9 и спецсимвол (!@#\$%)',
+                          labelText: s.authPassword,
+                          helperText: s.authHint,
                           prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: IconButton(
                             onPressed: _isLoading
@@ -169,11 +166,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   : Icons.visibility_off_outlined,
                             ),
                           ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
                         ),
-                        validator: AuthValidators.validatePassword,
+                        validator: (value) =>
+                            AuthValidators.validatePassword(value, s),
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
@@ -183,7 +178,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         textInputAction: TextInputAction.done,
                         onFieldSubmitted: (_) => _submit(),
                         decoration: InputDecoration(
-                          labelText: 'Повторите пароль',
+                          labelText: s.authRepeat,
                           prefixIcon: const Icon(Icons.lock_reset_outlined),
                           suffixIcon: IconButton(
                             onPressed: _isLoading
@@ -200,16 +195,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   : Icons.visibility_off_outlined,
                             ),
                           ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Подтвердите пароль';
+                            return s.authConfirm;
                           }
                           if (value != _passwordController.text) {
-                            return 'Пароли не совпадают';
+                            return s.authMismatch;
                           }
                           return null;
                         },
@@ -220,7 +212,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
                             color: colorScheme.errorContainer,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(15),
                           ),
                           child: Row(
                             children: [
@@ -249,25 +241,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: FilledButton(
                           onPressed: _isLoading ? null : _submit,
                           style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFFD32F2F),
+                            backgroundColor: colorScheme.primary,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(15),
                             ),
                           ),
                           child: _isLoading
-                              ? const SizedBox(
+                              ? SizedBox(
                                   width: 22,
                                   height: 22,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2.5,
-                                    color: Colors.white,
+                                    color: colorScheme.onPrimary,
                                   ),
                                 )
-                              : const Text(
-                                  'Зарегистрироваться',
+                              : Text(
+                                  s.authSubmit,
                                   style: TextStyle(
                                     fontSize: 16,
-                                    fontWeight: FontWeight.w600,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
                         ),
