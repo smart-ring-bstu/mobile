@@ -1,17 +1,27 @@
 import '../../core/models/ring_device.dart';
+import '../../l10n/generated/app_strings.dart';
 
-/// A short line about a member's ring, for example "Подключено · 85%".
-String ringStatusText(RingDevice? ring) {
-  if (ring == null) return 'Нет кольца';
-
-  final connection = ring.isConnected ? 'Подключено' : 'Отключено';
-  return '$connection · ${ring.batteryLevel}%';
-}
-
-String sensorStatusText(RingSensorStatus status) {
-  return switch (status) {
-    RingSensorStatus.ready => 'Датчик работает',
-    RingSensorStatus.error => 'Ошибка датчика',
-    RingSensorStatus.unknown => 'Нет данных',
-  };
-}
+String ringStatusText(AppStrings s, RingDevice? ring) => ring == null
+    ? s.noRing
+    : '${ring.isConnected ? s.connected : s.disconnected} · ${ring.batteryLevel}%';
+String sensorStatusText(AppStrings s, RingSensorStatus status) =>
+    switch (status) {
+      RingSensorStatus.ready => s.ready,
+      RingSensorStatus.error => s.sensorError,
+      _ => s.unknown,
+    };
+String roleText(AppStrings s, String role) => switch (role) {
+  'owner' || 'Владелец аккаунта' => s.owner,
+  'mother' => s.mother,
+  'son' => s.son,
+  'father' => s.father,
+  'daughter' => s.daughter,
+  'other' || 'Член семьи' => s.other,
+  'husband' => s.familyRoleHusband,
+  'wife' => s.familyRoleWife,
+  'grandmother' => s.familyRoleGrandmother,
+  'grandfather' => s.familyRoleGrandfather,
+  'brother' => s.familyRoleBrother,
+  'sister' => s.familyRoleSister,
+  _ => role,
+};

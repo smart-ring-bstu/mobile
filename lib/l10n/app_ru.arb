@@ -1,4 +1,327 @@
 {
   "@@locale": "ru",
-  "appTitle": "AURING"
+  "appTitle": "AURING",
+  "demo": "Деморежим · тестовые данные",
+  "home": "Главная",
+  "family": "Семья",
+  "allFamily": "Вся семья",
+  "history": "Измерения",
+  "insights": "Аналитика",
+  "profile": "Профиль",
+  "ring": "Кольцо",
+  "settings": "Настройки",
+  "darkMode": "Тёмная тема",
+  "language": "Язык",
+  "today": "24 ч",
+  "week": "7 дней",
+  "month": "30 дней",
+  "empty": "Измерений пока нет",
+  "mean": "Средний пульс",
+  "pulse": "Пульс",
+  "range": "Диапазон",
+  "count": "Измерений",
+  "recent": "Последние измерения",
+  "unit": "уд/мин",
+  "summary": "За выбранный период пульс менялся в пределах",
+  "single": "Для оценки динамики нужно больше измерений",
+  "current": "Текущий",
+  "select": "Сделать текущим",
+  "add": "Добавить участника",
+  "name": "Имя",
+  "role": "Роль",
+  "save": "Сохранить",
+  "invalid": "Введите имя от 2 до 40 символов",
+  "limit": "В семье может быть до 12 участников",
+  "owner": "Владелец аккаунта",
+  "mother": "Мама",
+  "father": "Папа",
+  "son": "Сын",
+  "daughter": "Дочь",
+  "other": "Член семьи",
+  "stats": "Статистика участника",
+  "connected": "Подключено",
+  "disconnected": "Отключено",
+  "noRing": "Нет кольца",
+  "ready": "Датчик готов",
+  "sensorError": "Ошибка датчика",
+  "unknown": "Нет данных",
+  "low": "Низкий заряд",
+  "battery": "Заряд",
+  "syncTime": "Последняя синхронизация",
+  "sync": "Синхронизировать",
+  "syncing": "Синхронизация…",
+  "connect": "Подключить",
+  "disconnect": "Отключить",
+  "generate": "Сгенерировать измерение",
+  "lost": "Смоделировать потерю связи",
+  "restore": "Восстановить связь",
+  "charge": "Пополнить заряд",
+  "offline": "Подключите кольцо для измерений и синхронизации",
+  "testMode": "Тестовый режим",
+  "updated": "Обновлено",
+  "logout": "Выйти из аккаунта",
+  "commonCancel": "Отмена",
+  "commonBack": "Назад",
+  "commonRetry": "Повторить",
+  "commonDemoInfo": "Показания создаёт симулятор. Данные хранятся на этом устройстве.",
+  "navDiscover": "Интересное",
+  "homeGreeting": "Привет, {name}!",
+  "homeToday": "Сегодня",
+  "homeHeartRateValue": "{bpm} уд/мин",
+  "homeLastUpdated": "Обновлено · {time}",
+  "homeBattery": "Заряд · {percent}%",
+  "homeSummary": "Итоги дня",
+  "homeSummaryText": "Пульс за день — от {low} до {high} уд/мин.",
+  "homeReport": "Отчёт",
+  "measurementsChartHint": "Коснитесь графика или проведите по нему для выбора точки",
+  "insightsSummary": "Сводка за период",
+  "insightsRange": "{low}–{high}",
+  "insightsSyncDone": "Синхронизация завершена",
+  "familyBody": "Нажмите на имя, чтобы выбрать профиль. Стрелка открывает статистику.",
+  "ringDevice": "Виртуальное кольцо",
+  "ringSyncedAt": "Последняя синхронизация · {time}",
+  "settingsAppearance": "Оформление",
+  "settingsLight": "Светлая",
+  "settingsDark": "Тёмная",
+  "settingsHelp": "Помощь",
+  "settingsPrivacy": "Конфиденциальность",
+  "settingsPrivacyText": "Профили и измерения хранятся на устройстве и доступны во всех демосеансах.",
+  "settingsVersion": "Версия",
+  "languageSaveError": "Не удалось сохранить язык",
+  "onboardingPin": "ПИН-код",
+  "onboardingInvalidEmail": "Введите корректный адрес почты",
+  "articleSetup": "Настройка кольца",
+  "articleSetupBody": "На главной откройте «Кольцо». Подключите виртуальное кольцо и нажмите «Синхронизировать». Для нового показания нажмите «Сгенерировать измерение».",
+  "articleCare": "Заряд и связь",
+  "articleCareBody": "При нулевом заряде виртуальное кольцо отключается. Пополните заряд и нажмите «Подключить», чтобы возобновить измерения.",
+  "errorStorage": "Хранилище недоступно. Используются временные демоданные.",
+  "errorSync": "Ошибка синхронизации ({code})",
+  "errorAddMemberEmpty": "Введите имя",
+  "semanticsChart": "График пульса",
+  "semanticsIncrease": "Следующее измерение",
+  "semanticsDecrease": "Предыдущее измерение",
+  "semanticsCurrentProfile": "Текущий профиль",
+  "logoutTitle": "Выход из аккаунта",
+  "logoutPrompt": "Вы точно хотите выйти?",
+  "yes": "Да",
+  "no": "Нет",
+  "authUnavailable": "Сервис недоступен. Попробуйте позже.",
+  "authDuplicate": "Такая почта уже существует.",
+  "authEmailRequired": "Введите адрес электронной почты",
+  "authEmailSpace": "Email не должен содержать пробелы",
+  "authPasswordRequired": "Введите пароль",
+  "authLength": "Минимум 8 символов",
+  "authUpper": "Добавьте заглавную букву (A–Z)",
+  "authLower": "Добавьте строчную букву (a–z)",
+  "authDigit": "Добавьте цифру",
+  "authSymbol": "Добавьте спецсимвол",
+  "authFailed": "Не удалось выполнить вход. Попробуйте ещё раз.",
+  "authTitle": "Вход в аккаунт",
+  "authPassword": "Пароль",
+  "authHint": "От 8 символов, A–Z, a–z, 0–9 и спецсимвол",
+  "authRegister": "Регистрация",
+  "authSuccess": "Регистрация прошла успешно!",
+  "authRegisterError": "Не удалось завершить регистрацию. Попробуйте позже.",
+  "authCreate": "Создать аккаунт",
+  "authRepeat": "Повторите пароль",
+  "authConfirm": "Подтвердите пароль",
+  "authMismatch": "Пароли не совпадают",
+  "authSubmit": "Зарегистрироваться",
+  "languageSystem": "Как на телефоне",
+  "languageNativeName": "Русский",
+  "onboardingMotto": "Кольцо, в котором есть всё, кроме лишнего",
+  "onboardingStart": "Начать",
+  "onboardingSignIn": "Войти",
+  "onboardingJoin": "Создать профиль",
+  "onboardingEmail": "Электронная почта",
+  "onboardingDemoPin": "Демо-PIN: 0000",
+  "onboardingOpenDemo": "Открыть демоверсию",
+  "onboardingRequired": "Проверьте это поле",
+  "discoverBlog": "Блог",
+  "articleGuide": "Знакомство с AURING",
+  "articleGuideBody": "Откройте измерения за день, неделю или месяц. Коснитесь точки графика, чтобы увидеть значение.",
+  "articleFamily": "Семейный обзор",
+  "articleFamilyBody": "Выберите участника семьи, чтобы открыть его тестовые показатели отдельно.",
+  "familyRoleOwner": "Владелец аккаунта",
+  "familyRoleMother": "Мать",
+  "familyRoleFather": "Отец",
+  "familyRoleHusband": "Муж",
+  "familyRoleWife": "Жена",
+  "familyRoleSon": "Сын",
+  "familyRoleDaughter": "Дочь",
+  "familyRoleGrandmother": "Бабушка",
+  "familyRoleGrandfather": "Дедушка",
+  "familyRoleBrother": "Брат",
+  "familyRoleSister": "Сестра",
+  "familyRoleOther": "Член семьи",
+  "languageNameEn": "English",
+  "languageNameRu": "Русский",
+  "languageNameAr": "العربية",
+  "languageNameDe": "Deutsch",
+  "languageNameEs": "Español",
+  "languageNameFr": "Français",
+  "languageNameIt": "Italiano",
+  "languageNameJa": "日本語",
+  "languageNameKo": "한국어",
+  "languageNamePt": "Português",
+  "languageNameZh": "简体中文",
+  "commonSave": "Сохранить",
+  "commonDemoMode": "Деморежим · тестовые данные",
+  "navHome": "Главная",
+  "navMeasurements": "Измерения",
+  "navInsights": "Аналитика",
+  "navFamily": "Семья",
+  "settingsButton": "Настройки",
+  "homeHeartRate": "Пульс",
+  "homeConnected": "Подключено",
+  "homeDisconnected": "Отключено",
+  "homeAverage": "Средний пульс",
+  "homeOpenFamily": "Вся семья",
+  "measurementsTitle": "Измерения",
+  "periodDay": "24 ч",
+  "periodWeek": "7 дней",
+  "periodMonth": "30 дней",
+  "measurementsAverage": "Средний пульс",
+  "measurementsLatest": "Последние измерения",
+  "measurementsEmpty": "Измерений пока нет",
+  "insightsTitle": "Аналитика",
+  "insightsAverage": "Средний пульс",
+  "insightsCount": "Измерений",
+  "insightsDeviceTestMode": "Тестовый режим",
+  "insightsOpenMeasurements": "Измерения",
+  "familyTitle": "Семья",
+  "familyCurrent": "Текущий",
+  "familySelect": "Сделать текущим",
+  "familyAdd": "Добавить участника",
+  "memberStatsTitle": "Статистика участника",
+  "memberMeasurements": "Измерения",
+  "memberMakeCurrent": "Сделать текущим",
+  "memberNoReadings": "Измерений пока нет",
+  "memberPulse": "Пульс",
+  "memberBattery": "Заряд",
+  "memberRingState": "Кольцо",
+  "ringTitle": "Кольцо",
+  "ringNotConnected": "Отключено",
+  "ringTestMode": "Тестовый режим",
+  "ringConnect": "Подключить",
+  "ringDisconnect": "Отключить",
+  "ringSync": "Синхронизировать",
+  "ringSyncInProgress": "Синхронизация…",
+  "ringGenerate": "Сгенерировать измерение",
+  "ringSimulateLoss": "Смоделировать потерю связи",
+  "ringRestore": "Восстановить связь",
+  "ringCharge": "Пополнить заряд",
+  "ringSensorReady": "Датчик готов",
+  "ringSensorError": "Ошибка датчика",
+  "profileTitle": "Профиль",
+  "profilePulse": "Пульс",
+  "profileBattery": "Заряд",
+  "profileRingState": "Кольцо",
+  "profileMeasurements": "Измерения",
+  "profileSettings": "Настройки",
+  "settingsTitle": "Настройки",
+  "settingsProfile": "Профиль",
+  "settingsRing": "Кольцо",
+  "settingsLanguage": "Язык",
+  "settingsSignOut": "Выйти из аккаунта",
+  "languageTitle": "Язык",
+  "onboardingName": "Имя",
+  "discoverTitle": "Интересное",
+  "errorLanguageSave": "Не удалось сохранить язык",
+  "errorRingDisconnected": "Подключите кольцо для измерений и синхронизации",
+  "homeMeasurementsCount": "{count, plural, one{{count} измерение} few{{count} измерения} many{{count} измерений} other{{count} измерения}}",
+  "measurementsCount": "{count, plural, one{{count} измерение} few{{count} измерения} many{{count} измерений} other{{count} измерения}}",
+  "familyMembersCount": "{count, plural, one{{count} участник} few{{count} участника} many{{count} участников} other{{count} участника}}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeHeartRateValue": {
+    "placeholders": {
+      "bpm": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeSummaryText": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@insightsRange": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@ringSyncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@errorSync": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeMeasurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@measurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@familyMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  }
 }

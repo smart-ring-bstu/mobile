@@ -1,4 +1,327 @@
 {
   "@@locale": "en",
-  "appTitle": "AURING"
+  "appTitle": "AURING",
+  "demo": "Demo mode · test data",
+  "home": "Home",
+  "family": "Family",
+  "allFamily": "All members",
+  "history": "Readings",
+  "insights": "Insights",
+  "profile": "Profile",
+  "ring": "Ring",
+  "settings": "Settings",
+  "darkMode": "Dark mode",
+  "language": "Language",
+  "today": "24 h",
+  "week": "7 days",
+  "month": "30 days",
+  "empty": "No readings yet",
+  "mean": "Average heart rate",
+  "pulse": "Heart rate",
+  "range": "Range",
+  "count": "Readings",
+  "recent": "Recent readings",
+  "unit": "bpm",
+  "summary": "Heart rate over this period ranged within",
+  "single": "More readings needed for a trend",
+  "current": "Current",
+  "select": "Set as current",
+  "add": "Add member",
+  "name": "Name",
+  "role": "Role",
+  "save": "Save",
+  "invalid": "Enter a name of 2 to 40 characters",
+  "limit": "A family can have up to 12 members",
+  "owner": "Account owner",
+  "mother": "Mother",
+  "father": "Father",
+  "son": "Son",
+  "daughter": "Daughter",
+  "other": "Family member",
+  "stats": "Member statistics",
+  "connected": "Connected",
+  "disconnected": "Disconnected",
+  "noRing": "No ring",
+  "ready": "Sensor ready",
+  "sensorError": "Sensor error",
+  "unknown": "Unknown",
+  "low": "Low battery",
+  "battery": "Battery",
+  "syncTime": "Last sync",
+  "sync": "Sync",
+  "syncing": "Syncing…",
+  "connect": "Connect",
+  "disconnect": "Disconnect",
+  "generate": "Generate reading",
+  "lost": "Simulate connection loss",
+  "restore": "Restore connection",
+  "charge": "Recharge",
+  "offline": "Connect the ring to measure and sync",
+  "testMode": "Test mode",
+  "updated": "Updated",
+  "logout": "Sign out",
+  "commonCancel": "Cancel",
+  "commonBack": "Back",
+  "commonRetry": "Retry",
+  "commonDemoInfo": "Readings are simulated and stored on this device.",
+  "navDiscover": "Discover",
+  "homeGreeting": "Hello, {name}!",
+  "homeToday": "Today",
+  "homeHeartRateValue": "{bpm} bpm",
+  "homeLastUpdated": "Updated · {time}",
+  "homeBattery": "Battery · {percent}%",
+  "homeSummary": "Daily summary",
+  "homeSummaryText": "Heart rate ranged from {low} to {high} bpm.",
+  "homeReport": "Report",
+  "measurementsChartHint": "Tap or drag to select a reading",
+  "insightsSummary": "Period summary",
+  "insightsRange": "{low}–{high}",
+  "insightsSyncDone": "Synced",
+  "familyBody": "Tap a name to select a profile. Tap the arrow for details.",
+  "ringDevice": "Virtual ring",
+  "ringSyncedAt": "Last sync · {time}",
+  "settingsAppearance": "Appearance",
+  "settingsLight": "Light",
+  "settingsDark": "Dark",
+  "settingsHelp": "Help",
+  "settingsPrivacy": "Privacy",
+  "settingsPrivacyText": "Profiles and readings are stored on this device and shared across demo sessions.",
+  "settingsVersion": "Version",
+  "languageSaveError": "Could not save the language",
+  "onboardingPin": "PIN",
+  "onboardingInvalidEmail": "Enter a valid email address",
+  "articleSetup": "Setting up the ring",
+  "articleSetupBody": "Open Ring from Home. Connect the virtual ring and tap Sync. To add a reading, tap Generate reading.",
+  "articleCare": "Battery and connection",
+  "articleCareBody": "The virtual ring disconnects at zero charge. Recharge it and tap Connect to resume readings.",
+  "errorStorage": "Storage unavailable. Using temporary demo data.",
+  "errorSync": "Sync failed ({code})",
+  "errorAddMemberEmpty": "Enter a name",
+  "semanticsChart": "Heart rate chart",
+  "semanticsIncrease": "Next reading",
+  "semanticsDecrease": "Previous reading",
+  "semanticsCurrentProfile": "Current profile",
+  "logoutTitle": "Sign out",
+  "logoutPrompt": "Are you sure you want to sign out?",
+  "yes": "Yes",
+  "no": "No",
+  "authUnavailable": "Service unavailable. Try again later.",
+  "authDuplicate": "Email already registered",
+  "authEmailRequired": "Enter your email",
+  "authEmailSpace": "Email cannot contain spaces",
+  "authPasswordRequired": "Enter your password",
+  "authLength": "At least 8 characters",
+  "authUpper": "Add an uppercase letter (A–Z)",
+  "authLower": "Add a lowercase letter (a–z)",
+  "authDigit": "Add a digit",
+  "authSymbol": "Add a special character",
+  "authFailed": "Could not sign in. Try again.",
+  "authTitle": "Sign in to your account",
+  "authPassword": "Password",
+  "authHint": "8+ characters, A–Z, a–z, 0–9 and a symbol",
+  "authRegister": "Register",
+  "authSuccess": "Registration complete",
+  "authRegisterError": "Could not register. Try again later.",
+  "authCreate": "Create account",
+  "authRepeat": "Repeat password",
+  "authConfirm": "Confirm your password",
+  "authMismatch": "Passwords do not match",
+  "authSubmit": "Create account",
+  "languageSystem": "Use device language",
+  "languageNativeName": "English",
+  "onboardingMotto": "Everything you need in a ring. Nothing extra.",
+  "onboardingStart": "Get started",
+  "onboardingSignIn": "Sign in",
+  "onboardingJoin": "Create profile",
+  "onboardingEmail": "Email",
+  "onboardingDemoPin": "Demo PIN: 0000",
+  "onboardingOpenDemo": "Explore the demo",
+  "onboardingRequired": "Check this field",
+  "discoverBlog": "Journal",
+  "articleGuide": "Getting to know AURING",
+  "articleGuideBody": "Open Measurements to see the day, week or month. Tap a point on the chart to inspect a reading.",
+  "articleFamily": "Your family dashboard",
+  "articleFamilyBody": "Choose a family member to see their demo readings separately.",
+  "familyRoleOwner": "Account owner",
+  "familyRoleMother": "Mother",
+  "familyRoleFather": "Father",
+  "familyRoleHusband": "Husband",
+  "familyRoleWife": "Wife",
+  "familyRoleSon": "Son",
+  "familyRoleDaughter": "Daughter",
+  "familyRoleGrandmother": "Grandmother",
+  "familyRoleGrandfather": "Grandfather",
+  "familyRoleBrother": "Brother",
+  "familyRoleSister": "Sister",
+  "familyRoleOther": "Family member",
+  "languageNameEn": "English",
+  "languageNameRu": "Русский",
+  "languageNameAr": "العربية",
+  "languageNameDe": "Deutsch",
+  "languageNameEs": "Español",
+  "languageNameFr": "Français",
+  "languageNameIt": "Italiano",
+  "languageNameJa": "日本語",
+  "languageNameKo": "한국어",
+  "languageNamePt": "Português",
+  "languageNameZh": "简体中文",
+  "commonSave": "Save",
+  "commonDemoMode": "Demo mode · test data",
+  "navHome": "Home",
+  "navMeasurements": "Readings",
+  "navInsights": "Insights",
+  "navFamily": "Family",
+  "settingsButton": "Settings",
+  "homeHeartRate": "Heart rate",
+  "homeConnected": "Connected",
+  "homeDisconnected": "Disconnected",
+  "homeAverage": "Average heart rate",
+  "homeOpenFamily": "All members",
+  "measurementsTitle": "Readings",
+  "periodDay": "24 h",
+  "periodWeek": "7 days",
+  "periodMonth": "30 days",
+  "measurementsAverage": "Average heart rate",
+  "measurementsLatest": "Recent readings",
+  "measurementsEmpty": "No readings yet",
+  "insightsTitle": "Insights",
+  "insightsAverage": "Average heart rate",
+  "insightsCount": "Readings",
+  "insightsDeviceTestMode": "Test mode",
+  "insightsOpenMeasurements": "Readings",
+  "familyTitle": "Family",
+  "familyCurrent": "Current",
+  "familySelect": "Set as current",
+  "familyAdd": "Add member",
+  "memberStatsTitle": "Member statistics",
+  "memberMeasurements": "Readings",
+  "memberMakeCurrent": "Set as current",
+  "memberNoReadings": "No readings yet",
+  "memberPulse": "Heart rate",
+  "memberBattery": "Battery",
+  "memberRingState": "Ring",
+  "ringTitle": "Ring",
+  "ringNotConnected": "Disconnected",
+  "ringTestMode": "Test mode",
+  "ringConnect": "Connect",
+  "ringDisconnect": "Disconnect",
+  "ringSync": "Sync",
+  "ringSyncInProgress": "Syncing…",
+  "ringGenerate": "Generate reading",
+  "ringSimulateLoss": "Simulate connection loss",
+  "ringRestore": "Restore connection",
+  "ringCharge": "Recharge",
+  "ringSensorReady": "Sensor ready",
+  "ringSensorError": "Sensor error",
+  "profileTitle": "Profile",
+  "profilePulse": "Heart rate",
+  "profileBattery": "Battery",
+  "profileRingState": "Ring",
+  "profileMeasurements": "Readings",
+  "profileSettings": "Settings",
+  "settingsTitle": "Settings",
+  "settingsProfile": "Profile",
+  "settingsRing": "Ring",
+  "settingsLanguage": "Language",
+  "settingsSignOut": "Sign out",
+  "languageTitle": "Language",
+  "onboardingName": "Name",
+  "discoverTitle": "Discover",
+  "errorLanguageSave": "Could not save the language",
+  "errorRingDisconnected": "Connect the ring to measure and sync",
+  "homeMeasurementsCount": "{count, plural, one{{count} reading} other{{count} readings}}",
+  "measurementsCount": "{count, plural, one{{count} reading} other{{count} readings}}",
+  "familyMembersCount": "{count, plural, one{{count} member} other{{count} members}}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeHeartRateValue": {
+    "placeholders": {
+      "bpm": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeSummaryText": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@insightsRange": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@ringSyncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@errorSync": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeMeasurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@measurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@familyMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  }
 }
