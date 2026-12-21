@@ -1,6 +1,8 @@
+import '../../l10n/generated/app_strings.dart';
+import '../../app/session.dart';
+
 import 'package:flutter/material.dart';
 
-import '../home/home_screen.dart';
 import 'auth_service.dart';
 import 'register_screen.dart';
 
@@ -15,7 +17,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _authService = AuthService();
 
   bool _isLoading = false;
   bool _obscurePassword = true;
@@ -29,6 +30,8 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit() async {
+    final s = AppStrings.of(context);
+    final service = AuthService(s);
     FocusScope.of(context).unfocus();
 
     setState(() {
@@ -44,18 +47,17 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      await _authService.login(
+      await service.login(
         email: _emailController.text,
         password: _passwordController.text,
       );
 
       if (!mounted) return;
+      await SessionScope.of(context)
+          ?.update(signedIn: true, email: _emailController.text.trim());
+      if (!mounted) return;
 
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(
-          builder: (_) => const MainScreen(),
-        ),
-      );
+      Navigator.popUntil(context, (route) => route.isFirst);
     } on AuthException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -64,7 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'Не удалось выполнить вход. Попробуйте ещё раз.';
+        _errorMessage = s.authFailed;
       });
     } finally {
       if (mounted) {
@@ -76,15 +78,13 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _openRegister() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const RegisterScreen(),
-      ),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const RegisterScreen()));
   }
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -103,29 +103,26 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: colorScheme.primary,
                   ),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Smart Ring',
+                  Text(
+                    s.appTitle,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Вход в аккаунт',
+                    s.authTitle,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
-                      color: Colors.grey.shade600,
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 28),
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(18),
+                      color: colorScheme.surface,
+                      borderRadius: BorderRadius.circular(19),
                     ),
                     child: Form(
                       key: _formKey,
@@ -140,14 +137,12 @@ class _LoginScreenState extends State<LoginScreen> {
                             textInputAction: TextInputAction.next,
                             autofillHints: const [AutofillHints.email],
                             decoration: InputDecoration(
-                              labelText: 'Email',
+                              labelText: s.onboardingEmail,
                               hintText: 'test@smartring.ru',
                               prefixIcon: const Icon(Icons.email_outlined),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
                             ),
-                            validator: AuthValidators.validateEmail,
+                            validator: (value) =>
+                                AuthValidators.validateEmail(value, s),
                           ),
                           const SizedBox(height: 16),
                           TextFormField(
@@ -158,8 +153,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             autofillHints: const [AutofillHints.password],
                             onFieldSubmitted: (_) => _submit(),
                             decoration: InputDecoration(
-                              labelText: 'Пароль',
-                              helperText: 'Минимум 8 символов, A-Z, a-z, 0-9, !@#',
+                              labelText: s.authPassword,
+                              helperText: s.authHint,
                               prefixIcon: const Icon(Icons.lock_outline),
                               suffixIcon: IconButton(
                                 onPressed: _isLoading
@@ -175,11 +170,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                       : Icons.visibility_off_outlined,
                                 ),
                               ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
                             ),
-                            validator: AuthValidators.validatePassword,
+                            validator: (value) =>
+                                AuthValidators.validatePassword(value, s),
                           ),
                           if (_errorMessage != null) ...[
                             const SizedBox(height: 16),
@@ -187,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
                                 color: colorScheme.errorContainer,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(15),
                               ),
                               child: Row(
                                 children: [
@@ -217,23 +210,23 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: _isLoading ? null : _submit,
                               style: FilledButton.styleFrom(
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
                               ),
                               child: _isLoading
-                                  ? const SizedBox(
+                                  ? SizedBox(
                                       width: 22,
                                       height: 22,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2.5,
-                                        color: Colors.white,
+                                        color: colorScheme.onPrimary,
                                       ),
                                     )
-                                  : const Text(
-                                      'Войти',
+                                  : Text(
+                                      s.onboardingSignIn,
                                       style: TextStyle(
                                         fontSize: 16,
-                                        fontWeight: FontWeight.w600,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
                             ),
@@ -244,16 +237,16 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: FilledButton(
                               onPressed: _isLoading ? null : _openRegister,
                               style: FilledButton.styleFrom(
-                                backgroundColor: const Color(0xFFD32F2F),
+                                backgroundColor: colorScheme.primary,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
                               ),
-                              child: const Text(
-                                'Регистрация',
+                              child: Text(
+                                s.authRegister,
                                 style: TextStyle(
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),

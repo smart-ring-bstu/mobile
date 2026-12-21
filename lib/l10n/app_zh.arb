@@ -1,0 +1,367 @@
+{
+  "@@locale": "zh",
+  "appTitle": "AURING",
+  "demo": "Demo mode · test data",
+  "home": "首页",
+  "family": "家庭",
+  "allFamily": "All members",
+  "history": "测量",
+  "insights": "AI 分析",
+  "profile": "个人资料",
+  "ring": "戒指",
+  "settings": "设置",
+  "darkMode": "Dark mode",
+  "language": "应用语言",
+  "today": "24 h",
+  "week": "7 days",
+  "month": "30 days",
+  "empty": "No readings yet",
+  "mean": "平均心率",
+  "pulse": "当前心率",
+  "range": "Range",
+  "count": "Readings",
+  "recent": "最近测量",
+  "unit": "次/分",
+  "summary": "Heart rate over this period ranged within",
+  "single": "More readings needed for a trend",
+  "current": "Current",
+  "select": "Set as current",
+  "add": "添加成员",
+  "name": "姓名",
+  "role": "Role",
+  "save": "保存",
+  "invalid": "Enter a name of 2 to 40 characters",
+  "limit": "A family can have up to 12 members",
+  "owner": "账户所有者",
+  "mother": "母亲",
+  "father": "父亲",
+  "son": "儿子",
+  "daughter": "女儿",
+  "other": "家庭成员",
+  "stats": "Member statistics",
+  "connected": "已连接",
+  "disconnected": "已断开",
+  "noRing": "No ring",
+  "ready": "Sensor ready",
+  "sensorError": "Sensor error",
+  "unknown": "Unknown",
+  "low": "Low battery",
+  "battery": "戒指电量",
+  "syncTime": "Last sync",
+  "sync": "同步",
+  "syncing": "正在同步数据",
+  "connect": "连接戒指",
+  "disconnect": "断开戒指连接",
+  "generate": "Generate reading",
+  "lost": "Simulate connection loss",
+  "restore": "Restore connection",
+  "charge": "Recharge",
+  "offline": "Connect the ring to measure and sync",
+  "testMode": "测试模式",
+  "updated": "Updated",
+  "logout": "退出",
+  "commonCancel": "Cancel",
+  "commonBack": "Back",
+  "commonRetry": "重新连接",
+  "commonDemoInfo": "Readings are simulated and stored on this device.",
+  "navDiscover": "发现",
+  "homeGreeting": "Hello, {name}!",
+  "homeToday": "今日概览",
+  "homeHeartRateValue": "{bpm} bpm",
+  "homeLastUpdated": "Updated · {time}",
+  "homeBattery": "Battery · {percent}%",
+  "homeSummary": "Daily summary",
+  "homeSummaryText": "Heart rate ranged from {low} to {high} bpm.",
+  "homeReport": "Report",
+  "measurementsChartHint": "Tap or drag to select a reading",
+  "insightsSummary": "Period summary",
+  "insightsRange": "{low}–{high}",
+  "insightsSyncDone": "Synced",
+  "familyBody": "Tap a name to select a profile. Tap the arrow for details.",
+  "ringDevice": "Virtual ring",
+  "ringSyncedAt": "Last sync · {time}",
+  "settingsAppearance": "外观",
+  "settingsLight": "浅色",
+  "settingsDark": "深色",
+  "settingsHelp": "帮助与支持",
+  "settingsPrivacy": "隐私",
+  "settingsPrivacyText": "Profiles and readings are stored on this device and shared across demo sessions.",
+  "settingsVersion": "Version",
+  "languageSaveError": "Could not save the language",
+  "onboardingPin": "PIN",
+  "onboardingInvalidEmail": "Enter a valid email address",
+  "articleSetup": "Setting up the ring",
+  "articleSetupBody": "Open Ring from Home. Connect the virtual ring and tap Sync. To add a reading, tap Generate reading.",
+  "articleCare": "Battery and connection",
+  "articleCareBody": "The virtual ring disconnects at zero charge. Recharge it and tap Connect to resume readings.",
+  "errorStorage": "Storage unavailable. Using temporary demo data.",
+  "errorSync": "Sync failed ({code})",
+  "errorAddMemberEmpty": "Enter a name",
+  "semanticsChart": "Heart rate chart",
+  "semanticsIncrease": "Next reading",
+  "semanticsDecrease": "Previous reading",
+  "semanticsCurrentProfile": "Current profile",
+  "logoutTitle": "Sign out",
+  "logoutPrompt": "Are you sure you want to sign out?",
+  "yes": "Yes",
+  "no": "No",
+  "authUnavailable": "Service unavailable. Try again later.",
+  "authDuplicate": "Email already registered",
+  "authEmailRequired": "Enter your email",
+  "authEmailSpace": "Email cannot contain spaces",
+  "authPasswordRequired": "Enter your password",
+  "authLength": "At least 8 characters",
+  "authUpper": "Add an uppercase letter (A–Z)",
+  "authLower": "Add a lowercase letter (a–z)",
+  "authDigit": "Add a digit",
+  "authSymbol": "Add a special character",
+  "authFailed": "Could not sign in. Try again.",
+  "authTitle": "Sign in to your account",
+  "authPassword": "Password",
+  "authHint": "8+ characters, A–Z, a–z, 0–9 and a symbol",
+  "authRegister": "Register",
+  "authSuccess": "Registration complete",
+  "authRegisterError": "Could not register. Try again later.",
+  "authCreate": "Create account",
+  "authRepeat": "Repeat password",
+  "authConfirm": "Confirm your password",
+  "authMismatch": "Passwords do not match",
+  "authSubmit": "Create account",
+  "languageSystem": "跟随系统语言",
+  "languageNativeName": "简体中文",
+  "onboardingMotto": "一枚戒指，恰好装下所需。",
+  "onboardingStart": "开始",
+  "onboardingSignIn": "登录",
+  "onboardingJoin": "创建个人资料",
+  "onboardingEmail": "电子邮箱",
+  "onboardingDemoPin": "演示 PIN：0000",
+  "onboardingOpenDemo": "体验演示",
+  "onboardingRequired": "请检查此项",
+  "discoverBlog": "博客",
+  "articleGuide": "认识 AURING",
+  "articleGuideBody": "打开测量页面，点按图表上的点查看读数。",
+  "articleFamily": "家庭概览",
+  "articleFamilyBody": "选择成员，单独查看其示例读数。",
+  "familyRoleOwner": "账户所有者",
+  "familyRoleMother": "母亲",
+  "familyRoleFather": "父亲",
+  "familyRoleHusband": "丈夫",
+  "familyRoleWife": "妻子",
+  "familyRoleSon": "儿子",
+  "familyRoleDaughter": "女儿",
+  "familyRoleGrandmother": "祖母或外祖母",
+  "familyRoleGrandfather": "祖父或外祖父",
+  "familyRoleBrother": "兄弟",
+  "familyRoleSister": "姐妹",
+  "familyRoleOther": "家庭成员",
+  "languageNameEn": "English",
+  "languageNameRu": "Русский",
+  "languageNameAr": "العربية",
+  "languageNameDe": "Deutsch",
+  "languageNameEs": "Español",
+  "languageNameFr": "Français",
+  "languageNameIt": "Italiano",
+  "languageNameJa": "日本語",
+  "languageNameKo": "한국어",
+  "languageNamePt": "Português",
+  "languageNameZh": "简体中文",
+  "commonSave": "保存",
+  "commonDemoMode": "Demo mode · test data",
+  "navHome": "首页",
+  "navMeasurements": "测量",
+  "navInsights": "AI 分析",
+  "navFamily": "家庭",
+  "settingsButton": "设置",
+  "homeHeartRate": "当前心率",
+  "homeConnected": "已连接",
+  "homeDisconnected": "已断开",
+  "homeAverage": "平均心率",
+  "homeOpenFamily": "All members",
+  "measurementsTitle": "测量",
+  "periodDay": "24 h",
+  "periodWeek": "7 days",
+  "periodMonth": "30 days",
+  "measurementsAverage": "平均心率",
+  "measurementsLatest": "最近测量",
+  "measurementsEmpty": "No readings yet",
+  "insightsTitle": "AI 分析",
+  "insightsAverage": "平均心率",
+  "insightsCount": "Readings",
+  "insightsDeviceTestMode": "测试模式",
+  "insightsOpenMeasurements": "测量",
+  "familyTitle": "家庭",
+  "familyCurrent": "Current",
+  "familySelect": "Set as current",
+  "familyAdd": "添加成员",
+  "memberStatsTitle": "Member statistics",
+  "memberMeasurements": "测量",
+  "memberMakeCurrent": "Set as current",
+  "memberNoReadings": "No readings yet",
+  "memberPulse": "当前心率",
+  "memberBattery": "戒指电量",
+  "memberRingState": "戒指",
+  "ringTitle": "戒指",
+  "ringNotConnected": "已断开",
+  "ringTestMode": "测试模式",
+  "ringConnect": "连接戒指",
+  "ringDisconnect": "断开戒指连接",
+  "ringSync": "同步",
+  "ringSyncInProgress": "正在同步数据",
+  "ringGenerate": "Generate reading",
+  "ringSimulateLoss": "Simulate connection loss",
+  "ringRestore": "Restore connection",
+  "ringCharge": "Recharge",
+  "ringSensorReady": "Sensor ready",
+  "ringSensorError": "Sensor error",
+  "profileTitle": "个人资料",
+  "profilePulse": "当前心率",
+  "profileBattery": "戒指电量",
+  "profileRingState": "戒指",
+  "profileMeasurements": "测量",
+  "profileSettings": "设置",
+  "settingsTitle": "设置",
+  "settingsProfile": "个人资料",
+  "settingsRing": "戒指",
+  "settingsLanguage": "应用语言",
+  "settingsSignOut": "退出",
+  "languageTitle": "应用语言",
+  "onboardingName": "姓名",
+  "discoverTitle": "发现",
+  "errorLanguageSave": "Could not save the language",
+  "errorRingDisconnected": "Connect the ring to measure and sync",
+  "homeMeasurementsCount": "{count, plural, one{{count} reading} other{{count} readings}}",
+  "measurementsCount": "{count, plural, one{{count} reading} other{{count} readings}}",
+  "familyMembersCount": "{count, plural, one{{count} member} other{{count} members}}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeHeartRateValue": {
+    "placeholders": {
+      "bpm": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeSummaryText": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@insightsRange": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@ringSyncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@errorSync": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeMeasurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@measurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@familyMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "phoneId": "Phone ID",
+  "ringId": "Ring ID",
+  "bindRing": "Bind ring",
+  "bindingConflict": "This ID is already bound to a phone or profile",
+  "bindingInvalid": "Enter both IDs and wait for sync to finish",
+  "bindingSaved": "Ring linked",
+  "bindingNote": "Demo IDs. A new ring ID replaces the current binding. Profile history is kept.",
+  "fromPhone": "Fetch from member’s phone",
+  "phoneReceived": "Reading received",
+  "phoneFailed": "Could not retrieve the phone reading",
+  "bluetoothLost": "Bluetooth connection lost",
+  "noInternet": "No internet",
+  "notWorn": "Ring not worn",
+  "noPulse": "No pulse reading",
+  "aboveRange": "Above demo range",
+  "belowRange": "Below demo range",
+  "transmitting": "Ring transmitting readings",
+  "internetToggle": "Phone internet",
+  "wearToggle": "Ring worn",
+  "signalToggle": "Pulse signal available",
+  "demoScenarios": "Simulator scenarios",
+  "simulateHigh": "High pulse",
+  "simulateLow": "Low pulse",
+  "waitWeek": "Demo range requires at least one week of history with readings on 7 distinct days.",
+  "baselineLabel": "Demo range · 5th and 95th percentiles",
+  "medianPulse": "Median pulse",
+  "alertCount": "Notifications",
+  "repeatProgress": "Repeat readings one minute apart",
+  "startPulse": "Initial reading",
+  "deviation": "Deviation",
+  "repeatNote": "Five repeats at one-minute intervals. Requires ring connection, a pulse signal and at least 6% charge.",
+  "healthData": "Demo profile details",
+  "healthNote": "Use fictional data only. Details are saved on this device and included in demo requests.",
+  "conditions": "Conditions",
+  "conditionDetails": "Related details",
+  "requestReport": "Request detailed analysis",
+  "demoDelivery": "Request received by local simulator. Nothing sent externally.",
+  "deliveryPending": "Awaiting response…",
+  "deliveryError": "Could not obtain a response",
+  "deliveryOffline": "Phone or internet unavailable"
+}

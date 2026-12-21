@@ -1,3 +1,6 @@
+import 'support/report_fixture.dart';
+
+import 'package:smart_ring/core/models/measurement_period.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_ring/core/data/mock_family.dart';
 import 'package:smart_ring/core/models/family_account.dart';
@@ -31,7 +34,7 @@ void main() {
     family.selectMember('2');
 
     expect(family.selectedMemberId, '2');
-    expect(family.latestMeasurementOf(family.selectedMemberId)?.bpm, 78);
+    expect(family.latestMeasurementOf(family.selectedMemberId)?.bpm, 64);
     expect(notifications, 1);
   });
 
@@ -47,7 +50,7 @@ void main() {
     for (final member in family.members) {
       final history = family.historyFor(member.id);
 
-      expect(history, hasLength(3));
+      expect(history, hasLength(119));
       expect(history.every((m) => m.memberId == member.id), isTrue);
       expect(history.first.measuredAt.isAfter(history.last.measuredAt), isTrue);
     }
@@ -67,7 +70,7 @@ void main() {
 
     expect(family.latestMeasurementOf('2')?.bpm, 99);
     expect(family.memberById('2').ring?.batteryLevel, 63);
-    expect(family.historyFor('2'), hasLength(4));
+    expect(family.historyFor('2'), hasLength(120));
     for (final id in ['1', '3']) {
       expect((
         family.latestMeasurementOf(id)?.bpm,
@@ -141,5 +144,33 @@ void main() {
     slow.dispose();
 
     expect(await sync, isFalse);
+  });
+
+  test('S2–S3 statistics, isolation, disconnection and limits', () async {
+    final f = fixture();
+    addTearDown(f.dispose);
+    final stamp = f.lastUpdatedOf('3');
+    f.toggleConnection('3');
+    expect(f.lastUpdatedOf('3'), stamp);
+    expect(f.recordMeasurement('3', 90), false);
+    expect(await f.synchronize('3'), false);
+    expect(f.changeBattery('3', -200), true);
+    expect(f.memberById('3').ring!.batteryLevel, 0);
+    f.changeBattery('3', 200);
+    expect(f.memberById('3').ring!.batteryLevel, 100);
+    final stats = f.statsFor('3')!;
+    expect([stats.min, stats.average, stats.max, stats.count], [66, 67, 68, 3]);
+    expect(
+      f.countInPeriod('3', MeasurementPeriod.week),
+      greaterThanOrEqualTo(20),
+    );
+    expect(
+      f.countInPeriod('3', MeasurementPeriod.month),
+      greaterThanOrEqualTo(100),
+    );
+    expect(f.addMember(name: ' X ', relation: 'other'), false);
+    expect(f.addMember(name: ' Anna ', relation: 'other'), true);
+    expect(f.selectedMemberId, '1');
+    expect(f.statsFor(f.members.last.id), isNull);
   });
 }

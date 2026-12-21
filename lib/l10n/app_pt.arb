@@ -1,0 +1,367 @@
+{
+  "@@locale": "pt",
+  "appTitle": "AURING",
+  "demo": "Demo mode · test data",
+  "home": "Início",
+  "family": "Família",
+  "allFamily": "All members",
+  "history": "Medições",
+  "insights": "Análise com IA",
+  "profile": "Perfil",
+  "ring": "Anel",
+  "settings": "Configurações",
+  "darkMode": "Dark mode",
+  "language": "Idioma do aplicativo",
+  "today": "24 h",
+  "week": "7 days",
+  "month": "30 days",
+  "empty": "No readings yet",
+  "mean": "Pulso médio",
+  "pulse": "Frequência cardíaca atual",
+  "range": "Range",
+  "count": "Readings",
+  "recent": "Últimas medições",
+  "unit": "bpm",
+  "summary": "Heart rate over this period ranged within",
+  "single": "More readings needed for a trend",
+  "current": "Current",
+  "select": "Set as current",
+  "add": "Adicionar membro",
+  "name": "Nome",
+  "role": "Role",
+  "save": "Salvar",
+  "invalid": "Enter a name of 2 to 40 characters",
+  "limit": "A family can have up to 12 members",
+  "owner": "Titular da conta",
+  "mother": "Mãe",
+  "father": "Pai",
+  "son": "Filho",
+  "daughter": "Filha",
+  "other": "Familiar",
+  "stats": "Member statistics",
+  "connected": "Conectado",
+  "disconnected": "Desconectado",
+  "noRing": "No ring",
+  "ready": "Sensor ready",
+  "sensorError": "Sensor error",
+  "unknown": "Unknown",
+  "low": "Low battery",
+  "battery": "Bateria do anel",
+  "syncTime": "Last sync",
+  "sync": "Sincronização",
+  "syncing": "Sincronização em andamento",
+  "connect": "Conectar anel",
+  "disconnect": "Desconectar anel",
+  "generate": "Generate reading",
+  "lost": "Simulate connection loss",
+  "restore": "Restore connection",
+  "charge": "Recharge",
+  "offline": "Connect the ring to measure and sync",
+  "testMode": "Modo de teste",
+  "updated": "Updated",
+  "logout": "Sair",
+  "commonCancel": "Cancel",
+  "commonBack": "Back",
+  "commonRetry": "Reconectar",
+  "commonDemoInfo": "Readings are simulated and stored on this device.",
+  "navDiscover": "Descobrir",
+  "homeGreeting": "Hello, {name}!",
+  "homeToday": "Hoje",
+  "homeHeartRateValue": "{bpm} bpm",
+  "homeLastUpdated": "Updated · {time}",
+  "homeBattery": "Battery · {percent}%",
+  "homeSummary": "Daily summary",
+  "homeSummaryText": "Heart rate ranged from {low} to {high} bpm.",
+  "homeReport": "Report",
+  "measurementsChartHint": "Tap or drag to select a reading",
+  "insightsSummary": "Period summary",
+  "insightsRange": "{low}–{high}",
+  "insightsSyncDone": "Synced",
+  "familyBody": "Tap a name to select a profile. Tap the arrow for details.",
+  "ringDevice": "Virtual ring",
+  "ringSyncedAt": "Last sync · {time}",
+  "settingsAppearance": "Aparência",
+  "settingsLight": "Claro",
+  "settingsDark": "Escuro",
+  "settingsHelp": "Ajuda e suporte",
+  "settingsPrivacy": "Privacidade",
+  "settingsPrivacyText": "Profiles and readings are stored on this device and shared across demo sessions.",
+  "settingsVersion": "Version",
+  "languageSaveError": "Could not save the language",
+  "onboardingPin": "PIN",
+  "onboardingInvalidEmail": "Enter a valid email address",
+  "articleSetup": "Setting up the ring",
+  "articleSetupBody": "Open Ring from Home. Connect the virtual ring and tap Sync. To add a reading, tap Generate reading.",
+  "articleCare": "Battery and connection",
+  "articleCareBody": "The virtual ring disconnects at zero charge. Recharge it and tap Connect to resume readings.",
+  "errorStorage": "Storage unavailable. Using temporary demo data.",
+  "errorSync": "Sync failed ({code})",
+  "errorAddMemberEmpty": "Enter a name",
+  "semanticsChart": "Heart rate chart",
+  "semanticsIncrease": "Next reading",
+  "semanticsDecrease": "Previous reading",
+  "semanticsCurrentProfile": "Current profile",
+  "logoutTitle": "Sign out",
+  "logoutPrompt": "Are you sure you want to sign out?",
+  "yes": "Yes",
+  "no": "No",
+  "authUnavailable": "Service unavailable. Try again later.",
+  "authDuplicate": "Email already registered",
+  "authEmailRequired": "Enter your email",
+  "authEmailSpace": "Email cannot contain spaces",
+  "authPasswordRequired": "Enter your password",
+  "authLength": "At least 8 characters",
+  "authUpper": "Add an uppercase letter (A–Z)",
+  "authLower": "Add a lowercase letter (a–z)",
+  "authDigit": "Add a digit",
+  "authSymbol": "Add a special character",
+  "authFailed": "Could not sign in. Try again.",
+  "authTitle": "Sign in to your account",
+  "authPassword": "Password",
+  "authHint": "8+ characters, A–Z, a–z, 0–9 and a symbol",
+  "authRegister": "Register",
+  "authSuccess": "Registration complete",
+  "authRegisterError": "Could not register. Try again later.",
+  "authCreate": "Create account",
+  "authRepeat": "Repeat password",
+  "authConfirm": "Confirm your password",
+  "authMismatch": "Passwords do not match",
+  "authSubmit": "Create account",
+  "languageSystem": "Usar o idioma do dispositivo",
+  "languageNativeName": "Português",
+  "onboardingMotto": "Um anel com tudo o que importa.",
+  "onboardingStart": "Começar",
+  "onboardingSignIn": "Entrar",
+  "onboardingJoin": "Criar perfil",
+  "onboardingEmail": "E-mail",
+  "onboardingDemoPin": "PIN de teste: 0000",
+  "onboardingOpenDemo": "Abrir demo",
+  "onboardingRequired": "Verifique este campo",
+  "discoverBlog": "Blog",
+  "articleGuide": "Conheça o AURING",
+  "articleGuideBody": "Abra as medições e toque em um ponto do gráfico.",
+  "articleFamily": "Painel da família",
+  "articleFamilyBody": "Escolha um membro para ver seus dados de teste.",
+  "familyRoleOwner": "Titular da conta",
+  "familyRoleMother": "Mãe",
+  "familyRoleFather": "Pai",
+  "familyRoleHusband": "Marido",
+  "familyRoleWife": "Esposa",
+  "familyRoleSon": "Filho",
+  "familyRoleDaughter": "Filha",
+  "familyRoleGrandmother": "Avó",
+  "familyRoleGrandfather": "Avô",
+  "familyRoleBrother": "Irmão",
+  "familyRoleSister": "Irmã",
+  "familyRoleOther": "Familiar",
+  "languageNameEn": "English",
+  "languageNameRu": "Русский",
+  "languageNameAr": "العربية",
+  "languageNameDe": "Deutsch",
+  "languageNameEs": "Español",
+  "languageNameFr": "Français",
+  "languageNameIt": "Italiano",
+  "languageNameJa": "日本語",
+  "languageNameKo": "한국어",
+  "languageNamePt": "Português",
+  "languageNameZh": "简体中文",
+  "commonSave": "Salvar",
+  "commonDemoMode": "Demo mode · test data",
+  "navHome": "Início",
+  "navMeasurements": "Medições",
+  "navInsights": "Análise com IA",
+  "navFamily": "Família",
+  "settingsButton": "Configurações",
+  "homeHeartRate": "Frequência cardíaca atual",
+  "homeConnected": "Conectado",
+  "homeDisconnected": "Desconectado",
+  "homeAverage": "Pulso médio",
+  "homeOpenFamily": "All members",
+  "measurementsTitle": "Medições",
+  "periodDay": "24 h",
+  "periodWeek": "7 days",
+  "periodMonth": "30 days",
+  "measurementsAverage": "Pulso médio",
+  "measurementsLatest": "Últimas medições",
+  "measurementsEmpty": "No readings yet",
+  "insightsTitle": "Análise com IA",
+  "insightsAverage": "Pulso médio",
+  "insightsCount": "Readings",
+  "insightsDeviceTestMode": "Modo de teste",
+  "insightsOpenMeasurements": "Medições",
+  "familyTitle": "Família",
+  "familyCurrent": "Current",
+  "familySelect": "Set as current",
+  "familyAdd": "Adicionar membro",
+  "memberStatsTitle": "Member statistics",
+  "memberMeasurements": "Medições",
+  "memberMakeCurrent": "Set as current",
+  "memberNoReadings": "No readings yet",
+  "memberPulse": "Frequência cardíaca atual",
+  "memberBattery": "Bateria do anel",
+  "memberRingState": "Anel",
+  "ringTitle": "Anel",
+  "ringNotConnected": "Desconectado",
+  "ringTestMode": "Modo de teste",
+  "ringConnect": "Conectar anel",
+  "ringDisconnect": "Desconectar anel",
+  "ringSync": "Sincronização",
+  "ringSyncInProgress": "Sincronização em andamento",
+  "ringGenerate": "Generate reading",
+  "ringSimulateLoss": "Simulate connection loss",
+  "ringRestore": "Restore connection",
+  "ringCharge": "Recharge",
+  "ringSensorReady": "Sensor ready",
+  "ringSensorError": "Sensor error",
+  "profileTitle": "Perfil",
+  "profilePulse": "Frequência cardíaca atual",
+  "profileBattery": "Bateria do anel",
+  "profileRingState": "Anel",
+  "profileMeasurements": "Medições",
+  "profileSettings": "Configurações",
+  "settingsTitle": "Configurações",
+  "settingsProfile": "Perfil",
+  "settingsRing": "Anel",
+  "settingsLanguage": "Idioma do aplicativo",
+  "settingsSignOut": "Sair",
+  "languageTitle": "Idioma do aplicativo",
+  "onboardingName": "Nome",
+  "discoverTitle": "Descobrir",
+  "errorLanguageSave": "Could not save the language",
+  "errorRingDisconnected": "Connect the ring to measure and sync",
+  "homeMeasurementsCount": "{count, plural, one{{count} reading} other{{count} readings}}",
+  "measurementsCount": "{count, plural, one{{count} reading} other{{count} readings}}",
+  "familyMembersCount": "{count, plural, one{{count} member} other{{count} members}}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeHeartRateValue": {
+    "placeholders": {
+      "bpm": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@homeSummaryText": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@insightsRange": {
+    "placeholders": {
+      "low": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "high": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@ringSyncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@errorSync": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeMeasurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@measurementsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@familyMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "phoneId": "Phone ID",
+  "ringId": "Ring ID",
+  "bindRing": "Bind ring",
+  "bindingConflict": "This ID is already bound to a phone or profile",
+  "bindingInvalid": "Enter both IDs and wait for sync to finish",
+  "bindingSaved": "Ring linked",
+  "bindingNote": "Demo IDs. A new ring ID replaces the current binding. Profile history is kept.",
+  "fromPhone": "Fetch from member’s phone",
+  "phoneReceived": "Reading received",
+  "phoneFailed": "Could not retrieve the phone reading",
+  "bluetoothLost": "Bluetooth connection lost",
+  "noInternet": "No internet",
+  "notWorn": "Ring not worn",
+  "noPulse": "No pulse reading",
+  "aboveRange": "Above demo range",
+  "belowRange": "Below demo range",
+  "transmitting": "Ring transmitting readings",
+  "internetToggle": "Phone internet",
+  "wearToggle": "Ring worn",
+  "signalToggle": "Pulse signal available",
+  "demoScenarios": "Simulator scenarios",
+  "simulateHigh": "High pulse",
+  "simulateLow": "Low pulse",
+  "waitWeek": "Demo range requires at least one week of history with readings on 7 distinct days.",
+  "baselineLabel": "Demo range · 5th and 95th percentiles",
+  "medianPulse": "Median pulse",
+  "alertCount": "Notifications",
+  "repeatProgress": "Repeat readings one minute apart",
+  "startPulse": "Initial reading",
+  "deviation": "Deviation",
+  "repeatNote": "Five repeats at one-minute intervals. Requires ring connection, a pulse signal and at least 6% charge.",
+  "healthData": "Demo profile details",
+  "healthNote": "Use fictional data only. Details are saved on this device and included in demo requests.",
+  "conditions": "Conditions",
+  "conditionDetails": "Related details",
+  "requestReport": "Request detailed analysis",
+  "demoDelivery": "Request received by local simulator. Nothing sent externally.",
+  "deliveryPending": "Awaiting response…",
+  "deliveryError": "Could not obtain a response",
+  "deliveryOffline": "Phone or internet unavailable"
+}

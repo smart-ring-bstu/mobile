@@ -60,56 +60,73 @@ void main() {
     expect(() => account.members.clear(), throwsUnsupportedError);
   });
 
-  test('latest measurement uses time and ignores newer data for other members',
-      () {
-    final latest = HeartRateMeasurement(
-      memberId: '1',
-      bpm: 72,
-      measuredAt: time,
-    );
-    final older = HeartRateMeasurement(
-      memberId: '1',
-      bpm: 70,
-      measuredAt: time.subtract(const Duration(minutes: 2)),
-    );
-    final anotherMember = HeartRateMeasurement(
-      memberId: '2',
-      bpm: 80,
-      measuredAt: time.add(const Duration(minutes: 1)),
-    );
-    final measurements = [latest, anotherMember, older];
-
-    expect(latestMeasurementFor(measurements, '1'), same(latest));
-    expect(latestMeasurementFor(measurements, '2'), same(anotherMember));
-    expect(latestMeasurementFor(measurements, '3'), isNull);
-    expect(latestMeasurementFor([], '1'), isNull);
-  });
-
-  test('latest measurement keeps the last added record at equal timestamps', () {
-    final first = HeartRateMeasurement(memberId: '1', bpm: 70, measuredAt: time);
-    final second = HeartRateMeasurement(memberId: '1', bpm: 72, measuredAt: time);
-
-    expect(latestMeasurementFor([first, second], '1'), same(second));
-  });
-
-  test('mock data preserves the original values and gives each member a ring',
-      () {
-    final family = MockFamily(time);
-    final members = family.account.members;
-
-    expect(members.map((member) => member.ring?.batteryLevel), [85, 64, 92]);
-    expect(members.map((member) => member.ring?.id).toSet(), hasLength(3));
-    expect(
-      members.map(
-        (member) => latestMeasurementFor(family.measurements, member.id)?.bpm,
-      ),
-      [72, 78, 68],
-    );
-    for (final member in members) {
-      expect(
-        family.measurements.where((measurement) => measurement.memberId == member.id),
-        hasLength(3),
+  test(
+    'latest measurement uses time and ignores newer data for other members',
+    () {
+      final latest = HeartRateMeasurement(
+        memberId: '1',
+        bpm: 72,
+        measuredAt: time,
       );
-    }
-  });
+      final older = HeartRateMeasurement(
+        memberId: '1',
+        bpm: 70,
+        measuredAt: time.subtract(const Duration(minutes: 2)),
+      );
+      final anotherMember = HeartRateMeasurement(
+        memberId: '2',
+        bpm: 80,
+        measuredAt: time.add(const Duration(minutes: 1)),
+      );
+      final measurements = [latest, anotherMember, older];
+
+      expect(latestMeasurementFor(measurements, '1'), same(latest));
+      expect(latestMeasurementFor(measurements, '2'), same(anotherMember));
+      expect(latestMeasurementFor(measurements, '3'), isNull);
+      expect(latestMeasurementFor([], '1'), isNull);
+    },
+  );
+
+  test(
+    'latest measurement keeps the last added record at equal timestamps',
+    () {
+      final first = HeartRateMeasurement(
+        memberId: '1',
+        bpm: 70,
+        measuredAt: time,
+      );
+      final second = HeartRateMeasurement(
+        memberId: '1',
+        bpm: 72,
+        measuredAt: time,
+      );
+
+      expect(latestMeasurementFor([first, second], '1'), same(second));
+    },
+  );
+
+  test(
+    'mock data preserves the original values and gives each member a ring',
+    () {
+      final family = MockFamily(time);
+      final members = family.account.members;
+
+      expect(members.map((member) => member.ring?.batteryLevel), [85, 64, 92]);
+      expect(members.map((member) => member.ring?.id).toSet(), hasLength(3));
+      expect(
+        members.map(
+          (member) => latestMeasurementFor(family.measurements, member.id)?.bpm,
+        ),
+        [68, 64, 68],
+      );
+      for (final member in members) {
+        expect(
+          family.measurements.where(
+            (measurement) => measurement.memberId == member.id,
+          ),
+          hasLength(119),
+        );
+      }
+    },
+  );
 }

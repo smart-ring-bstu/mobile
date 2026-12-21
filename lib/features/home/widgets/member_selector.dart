@@ -1,3 +1,6 @@
+import '../../../l10n/generated/app_strings.dart';
+import '../../family/ring_status_text.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/models/family_member.dart';
@@ -18,57 +21,36 @@ class MemberSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 24,
-            backgroundColor: const Color(0xFFE5E9FF),
-            child: Icon(
-              Icons.person,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  member.name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            CircleAvatar(child: Text(member.name.characters.first)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DropdownButton<String>(
+                    isExpanded: true,
+                    value: selectedMemberId,
+                    underline: const SizedBox(),
+                    items: [
+                      for (final v in familyMembers)
+                        DropdownMenuItem(
+                          value: v.id,
+                          child: Text(v.name, overflow: TextOverflow.ellipsis),
+                        ),
+                    ],
+                    onChanged: onChanged,
                   ),
-                ),
-                Text(
-                  member.relation,
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
+                  Text(roleText(AppStrings.of(context), member.relation)),
+                ],
+              ),
             ),
-          ),
-          DropdownButton<String>(
-            value: selectedMemberId,
-            underline: const SizedBox(),
-            icon: const Icon(Icons.keyboard_arrow_down),
-            items: familyMembers.map((item) {
-              return DropdownMenuItem(
-                value: item.id,
-                child: Text(item.name),
-              );
-            }).toList(),
-            onChanged: onChanged,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
