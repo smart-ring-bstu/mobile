@@ -47,8 +47,7 @@ class HomePage extends StatelessWidget {
     listenable: family,
     builder: (context, _) {
       final s = AppStrings.of(context), m = family.selectedMember;
-      final bpm = family.latestMeasurementOf(m.id)?.bpm,
-          stats = family.statsFor(m.id);
+      final bpm = family.currentPulse(m.id), stats = family.statsFor(m.id);
       return ListView(
         padding: const EdgeInsets.all(18),
         children: [
@@ -57,6 +56,18 @@ class HomePage extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineMedium,
           ),
           Text(s.demo),
+          if (family.alertFor(m.id) case final alert? when !alert.complete)
+            Semantics(
+              liveRegion: true,
+              child: ListTile(
+                leading: const Icon(Icons.notifications_active_outlined),
+                title: Text(alert.high ? s.aboveRange : s.belowRange),
+                subtitle: Text(
+                  '${s.repeatProgress} · ${alert.repeats.length}/5',
+                ),
+                onTap: () => select(AppTab.insights),
+              ),
+            ),
           const SizedBox(height: 16),
           MemberSelector(
             member: m,
@@ -107,7 +118,11 @@ class HomePage extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.watch_outlined),
               title: Text(s.ring),
-              subtitle: Text(ringStatusText(s, m.ring)),
+              subtitle: Text(
+                m.ring == null
+                    ? s.noRing
+                    : '${signalText(s, family, m.id)} · ${m.ring!.batteryLevel}%',
+              ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.pushNamed(context, AppRoutes.ring),
             ),

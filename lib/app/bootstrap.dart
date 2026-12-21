@@ -1,3 +1,4 @@
+import '../core/data/monitoring_gateway.dart';
 import '../core/data/app_database.dart';
 import '../core/data/drift_store.dart';
 import 'app_settings_controller.dart';
@@ -28,6 +29,8 @@ class AppBootstrap {
 Future<AppBootstrap> bootstrap({
   bool simulateRing = true,
   LocalStore? store,
+  AnalysisGateway analysis = const DemoAnalysisGateway(),
+  FamilyPhoneGateway? phones,
 }) async {
   AppDatabase? db;
   try {
@@ -37,12 +40,19 @@ Future<AppBootstrap> bootstrap({
       await drift.importPreferences(SharedPreferencesLocalStore());
       store = drift;
     }
-    return await _load(store, simulateRing, db?.close, false);
+    return await _load(store, simulateRing, db?.close, false, analysis, phones);
   } catch (_) {
     try {
       await db?.close();
     } catch (_) {}
-    return _load(MemoryLocalStore(), simulateRing, null, true);
+    return _load(
+      MemoryLocalStore(),
+      simulateRing,
+      null,
+      true,
+      analysis,
+      phones,
+    );
   }
 }
 
@@ -51,6 +61,8 @@ Future<AppBootstrap> _load(
   bool simulateRing,
   Future<void> Function()? close,
   bool failed,
+  AnalysisGateway analysis,
+  FamilyPhoneGateway? phones,
 ) async {
   final settings = AppSettingsController(AppSettingsStore(store));
   await settings.load();
@@ -60,10 +72,16 @@ Future<AppBootstrap> _load(
     final demo = MockFamily(DateTime.now());
     family = FamilyController(
       account: demo.account,
+      analysis: analysis,
+      phones: phones,
       measurements: demo.measurements,
     );
   } else {
-    family = FamilyController.fromSnapshot(snapshot);
+    family = FamilyController.fromSnapshot(
+      snapshot,
+      analysis: analysis,
+      phones: phones,
+    );
   }
   final repository = FamilyRepository(store: store, family: family);
   if (snapshot == null) {

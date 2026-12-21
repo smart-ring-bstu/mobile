@@ -1,3 +1,4 @@
+import 'monitoring_profile.dart';
 import 'family_account.dart';
 import 'heart_rate_measurement.dart';
 import 'json_fields.dart';
@@ -8,13 +9,16 @@ class FamilySnapshot {
     required this.measurements,
     this.selectedMemberId,
     this.schemaVersion = 1,
+    this.monitoring = const {},
   });
   final int schemaVersion;
+  final Map<String, MonitoringProfile> monitoring;
   final FamilyAccount account;
   final Map<String, List<HeartRateMeasurement>> measurements;
   final String? selectedMemberId;
   Map<String, dynamic> toJson() => {
     'schemaVersion': schemaVersion,
+    'monitoring': monitoring.map((id, v) => MapEntry(id, v.toJson())),
     'account': account.toJson(),
     'selectedMemberId': selectedMemberId,
     'measurements': measurements.map(
@@ -29,6 +33,7 @@ class FamilySnapshot {
     final data = j['measurements'] as Map<String, dynamic>;
     return FamilySnapshot(
       account: account,
+      monitoring: MonitoringProfile.decode(j['monitoring']),
       selectedMemberId:
           account.members.any((v) => v.id == j['selectedMemberId'])
           ? j['selectedMemberId'] as String

@@ -1,3 +1,6 @@
+import '../../core/models/heart_rate_measurement.dart';
+import '../../core/models/pulse_baseline.dart';
+
 import 'dart:async';
 import 'dart:math';
 
@@ -22,10 +25,56 @@ class RingSimulator {
   final _recover = <String, int>{};
   void start() {
     if (_disposed || !enabled || family.disposed) return;
-    _timer ??= Timer.periodic(tick, _step);
+    if (_timer != null) return;
+    _timer = Timer.periodic(tick, _step);
+    family.addListener(_scheduleRepeats);
+    _scheduleRepeats();
+  }
+
+  final _series = <String, (PulseAlert, Timer)>{};
+  void _scheduleRepeats() {
+    if (_timer == null || family.disposed) return;
+    for (final member in family.members) {
+      final id = member.id;
+      final alert = family.alertFor(id);
+      final previous = _series[id];
+      if (previous != null) {
+        if (previous.$1 == alert && !previous.$1.complete) continue;
+        previous.$2.cancel();
+        _series.remove(id);
+      }
+      if (alert == null || alert.complete) continue;
+      // Device repeats arrive from the device. Phone repeats use the bound gateway.
+      if (alert.initial.source == MeasurementSource.device) {
+        continue;
+      }
+      final timer = Timer.periodic(const Duration(minutes: 1), (timer) {
+        if (family.disposed || _disposed) {
+          stop();
+          return;
+        }
+        if (family.alertFor(id) != alert || alert.complete) {
+          timer.cancel();
+          return;
+        }
+        if (alert.initial.source == MeasurementSource.phone) {
+          unawaited(family.fetchPhoneRepeat(id, alert));
+          return;
+        }
+        final last = alert.repeats.lastOrNull?.bpm ?? alert.initial.bpm;
+        final bpm = max(1, last + random.nextInt(5) - 2);
+        family.repeatPulse(id, bpm, alert.nextAt);
+      });
+      _series[id] = (alert, timer);
+    }
   }
 
   void stop() {
+    if (_timer != null) family.removeListener(_scheduleRepeats);
+    for (final entry in _series.values) {
+      entry.$2.cancel();
+    }
+    _series.clear();
     _timer?.cancel();
     _timer = null;
   }
@@ -63,11 +112,20 @@ class RingSimulator {
         family.setConnection(id, false);
         continue;
       }
+      final alert = family.alertFor(id);
+      if (alert != null &&
+          !alert.complete &&
+          (alert.simulated ||
+              alert.initial.source == MeasurementSource.phone ||
+              alert.initial.source == MeasurementSource.device)) {
+        continue;
+      }
       if (timer.tick % 12 == 0 && random.nextInt(3) == 0) {
         _recover[id] = 1 + random.nextInt(3);
         family.setConnection(id, false);
         continue;
       }
+      if (!family.canMeasure(id)) continue;
       final last = family.latestMeasurementOf(id)?.bpm ?? 72;
       family.recordAt(
         id,

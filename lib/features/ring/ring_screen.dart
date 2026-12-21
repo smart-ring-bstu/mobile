@@ -1,3 +1,5 @@
+import 'monitoring_panel.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_strings.dart';
@@ -23,7 +25,15 @@ class RingScreen extends StatelessWidget {
         builder: (context, _) {
           final id = memberId ?? family.selectedMemberId;
           final member = family.memberById(id), ring = member.ring;
-          if (ring == null) return Center(child: Text(s.noRing));
+          if (ring == null) {
+            return ListView(
+              padding: const EdgeInsets.all(18),
+              children: [
+                Text(s.noRing),
+                BindingPanel(family: family, id: id),
+              ],
+            );
+          }
           final online = ring.isConnected, busy = family.isSyncing(id);
           void toggle() => family.setConnection(id, !online);
           return ListView(
@@ -47,6 +57,7 @@ class RingScreen extends StatelessWidget {
                       Text(s.testMode),
                       const SizedBox(height: 16),
                       Text(ringStatusText(s, ring)),
+                      Text(signalText(s, family, id)),
                       LinearProgressIndicator(
                         value: ring.batteryLevel / 100,
                         minHeight: 8,
@@ -69,7 +80,7 @@ class RingScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '${s.pulse} · ${family.latestMeasurementOf(id)?.bpm ?? '—'} ${s.unit}',
+                        '${s.pulse} · ${family.currentPulse(id) ?? '—'} ${s.unit}',
                       ),
                     ],
                   ),
@@ -87,9 +98,9 @@ class RingScreen extends StatelessWidget {
                 child: Text(busy ? s.syncing : s.sync),
               ),
               OutlinedButton(
-                onPressed: online
+                onPressed: family.canMeasure(id)
                     ? () {
-                        final last = family.latestMeasurementOf(id)?.bpm ?? 72;
+                        final last = family.currentPulse(id) ?? 72;
                         family.recordMeasurement(
                           id,
                           (last + Random().nextInt(11) - 5).clamp(55, 95),
@@ -108,6 +119,8 @@ class RingScreen extends StatelessWidget {
                     : null,
                 child: Text('${s.charge} +10%'),
               ),
+              BindingPanel(family: family, id: id),
+              MonitoringPanel(family: family, id: id, controls: true),
             ],
           );
         },

@@ -1,6 +1,6 @@
 import 'json_fields.dart';
 
-enum MeasurementSource { demo, simulator, manual, device, unknown }
+enum MeasurementSource { demo, simulator, manual, device, phone, unknown }
 
 class HeartRateMeasurement {
   final MeasurementSource source;

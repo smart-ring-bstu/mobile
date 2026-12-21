@@ -1,3 +1,5 @@
+import '../models/monitoring_profile.dart';
+
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
@@ -71,6 +73,9 @@ class DriftStore implements SnapshotStore {
         'name': account.name,
         'ownerId': account.ownerId,
         'selected': snapshot.selectedMemberId,
+        'monitoring': snapshot.monitoring.map(
+          (id, v) => MapEntry(id, v.toJson()),
+        ),
       }),
     );
     // The controller only appends readings. Sequence preserves insertion order
@@ -84,6 +89,17 @@ class DriftStore implements SnapshotStore {
       for (final row in saved)
         row.read<String>('member_id'): row.read<int>('last_seq') + 1,
     };
+    // Release replaced IDs before inserting new ones. SQLite cascades sync rows.
+    final bound = {
+      for (final member in account.members) member.id: member.ring?.id,
+    };
+    for (final previous in await db.select(db.devices).get()) {
+      if (bound[previous.memberId] != previous.id) {
+        await (db.delete(
+          db.devices,
+        )..where((t) => t.id.equals(previous.id))).go();
+      }
+    }
     await db.batch((b) {
       for (final (position, m) in account.members.indexed) {
         final profile = FamilyProfile(
@@ -224,6 +240,7 @@ class DriftStore implements SnapshotStore {
         ],
       ),
       selectedMemberId: info['selected'] as String?,
+      monitoring: MonitoringProfile.decode(info['monitoring']),
       measurements: history,
     );
   });

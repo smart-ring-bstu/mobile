@@ -1,3 +1,5 @@
+import '../ring/monitoring_panel.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_strings.dart';
@@ -137,10 +139,7 @@ class _PulseReportState extends State<PulseReport> {
                     Wrap(
                       spacing: 24,
                       children: [
-                        metric(
-                          s.pulse,
-                          '${family.latestMeasurementOf(id)?.bpm ?? '—'}',
-                        ),
+                        metric(s.pulse, '${family.currentPulse(id) ?? '—'}'),
                         metric(
                           s.battery,
                           ring == null ? '—' : '${ring.batteryLevel}%',
@@ -148,6 +147,7 @@ class _PulseReportState extends State<PulseReport> {
                       ],
                     ),
                   Text(ringStatusText(s, ring)),
+                  if (ring != null) Text(signalText(s, family, id)),
                   if (ring != null)
                     Text(
                       personal
@@ -245,6 +245,8 @@ class _PulseReportState extends State<PulseReport> {
             ),
             child: Text(s.history),
           ),
+        if (!history && !personal) MonitoringPanel(family: family, id: id),
+        if (personal) BindingPanel(family: family, id: id),
       ];
       return ListView.builder(
         padding: const EdgeInsets.all(18),

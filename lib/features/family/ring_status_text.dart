@@ -1,3 +1,5 @@
+import '../../core/models/monitoring_profile.dart';
+import 'family_controller.dart';
 import '../../core/models/ring_device.dart';
 import '../../l10n/generated/app_strings.dart';
 
@@ -25,3 +27,15 @@ String roleText(AppStrings s, String role) => switch (role) {
   'sister' => s.familyRoleSister,
   _ => role,
 };
+
+String signalText(AppStrings s, FamilyController family, String id) {
+  final status = switch (family.signalFor(id)) {
+    PulseSignal.bluetoothLost => s.bluetoothLost,
+    PulseSignal.notWorn => s.notWorn,
+    PulseSignal.missing => s.noPulse,
+    PulseSignal.above => s.aboveRange,
+    PulseSignal.below => s.belowRange,
+    PulseSignal.transmitting => s.transmitting,
+  };
+  return family.hasInternet(id) ? status : '$status · ${s.noInternet}';
+}

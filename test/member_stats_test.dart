@@ -13,7 +13,7 @@ void main() {
     Future<void> tap(String label) async {
       final target = find.text(label);
       if (target.evaluate().isEmpty) {
-        await t.scrollUntilVisible(target, 160);
+        await t.scrollUntilVisible(target, label == '7 дней' ? -160 : 160);
       }
       await t.ensureVisible(target);
       await t.pumpAndSettle();

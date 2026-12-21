@@ -44,7 +44,7 @@ Route<void>? appRoute(
           listenable: family,
           builder: (context, _) => ProfileScreen(
             member: family.memberById(id),
-            pulse: family.latestMeasurementOf(id)?.bpm,
+            pulse: family.currentPulse(id),
             onShowSettings: () =>
                 Navigator.pushNamed(context, AppRoutes.settings),
           ),

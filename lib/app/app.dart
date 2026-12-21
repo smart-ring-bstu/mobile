@@ -111,7 +111,11 @@ class _SmartRingAppState extends State<SmartRingApp> {
         builder: (context, _) => MaterialApp(
           scaffoldMessengerKey: messenger,
           debugShowCheckedModeBanner: false,
-          onGenerateTitle: (context) => AppStrings.of(context).appTitle,
+          onGenerateTitle: (context) {
+            final s = AppStrings.of(context);
+            family.language = s.localeName;
+            return s.appTitle;
+          },
           theme: lightTheme,
           darkTheme: darkTheme,
           themeMode: settings.themeMode,

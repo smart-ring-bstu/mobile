@@ -54,7 +54,7 @@ class FamilyView extends StatelessWidget {
                   child: Text(m.name),
                 ),
                 subtitle: Text(
-                  '${roleText(s, m.relation)} · ${ringStatusText(s, m.ring)}${m.id == family.selectedMemberId ? ' · ${s.current}' : ''}',
+                  '${roleText(s, m.relation)} · ${m.ring == null ? s.noRing : signalText(s, family, m.id)}${m.id == family.selectedMemberId ? ' · ${s.current}' : ''}',
                 ),
                 selected: m.id == family.selectedMemberId,
                 onTap: () => family.selectMember(m.id),
