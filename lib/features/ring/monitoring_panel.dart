@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import '../../core/data/monitoring_gateway.dart';
 import '../../core/models/monitoring_profile.dart';
 import '../../core/widgets/components.dart';
@@ -155,28 +156,55 @@ class MonitoringPanel extends StatelessWidget {
         family.canMeasure(id) &&
         (family.memberById(id).ring?.batteryLevel ?? 0) >= 6 &&
         range != null;
-    Widget response(bool report) {
-      final result = family.resultFor(id, report: report);
-      final message = switch (result.state) {
-        Delivery.idle => '',
-        Delivery.offline => s.deliveryOffline,
-        Delivery.sending => s.deliveryPending,
-        Delivery.demo => s.demoDelivery,
-        Delivery.received => result.text!,
-        Delivery.failed => s.deliveryError,
-      };
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (message.isNotEmpty) Text(message),
-          if (!report && result.state == Delivery.failed)
-            TextButton(
-              onPressed: () => family.sendAlert(id),
-              child: Text(s.commonRetry),
+  Widget response(bool report) {
+  final result = family.resultFor(id, report: report);
+
+  final message = switch (result.state) {
+    Delivery.idle => '',
+    Delivery.offline => s.deliveryOffline,
+    Delivery.sending => s.deliveryPending,
+    Delivery.demo => s.demoDelivery,
+    Delivery.received => result.text!,
+    Delivery.failed => s.deliveryError,
+  };
+
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (message.isNotEmpty)
+        if (result.state == Delivery.received)
+          MarkdownBody(
+            data: message,
+            selectable: true,
+            styleSheet: MarkdownStyleSheet.fromTheme(
+              Theme.of(context),
+            ).copyWith(
+              p: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    height: 1.5,
+                  ),
+              h1: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+              h2: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+              h3: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+              blockquotePadding: const EdgeInsets.all(12),
             ),
-        ],
-      );
-    }
+          )
+        else
+          Text(message),
+
+      if (!report && result.state == Delivery.failed)
+        TextButton(
+          onPressed: () => family.sendAlert(id),
+          child: Text(s.commonRetry),
+        ),
+    ],
+  );
+}
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
